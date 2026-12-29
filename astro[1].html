@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 8px;
+    width: 100%;
+    min-height: 100%;
+    background: #0b132b;
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.panel-baslik {
+    margin: 2px 0 10px 0;
+    padding: 7px 12px;
+    border-radius: 12px;
+    background: #121c36;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    background-image: linear-gradient(90deg, #f8fafc 0%, #bae6fd 50%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-align: center;
+    position: relative;
+}
+
+.panel-baslik::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: #121c36;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    z-index: -1;
+}
+
+.il-satir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 8px;
+    position: relative;
+}
+
+.il-sec-buton {
+    flex-shrink: 0;
+    background: rgba(223, 177, 91, 0.14);
+    border: 1px solid rgba(223, 177, 91, 0.5);
+    color: #f4d28a;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.il-sec-buton:active {
+    background: rgba(223, 177, 91, 0.3);
+}
+
+.yay-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.yay-kart {
+    background: #121c36;
+    border: 1px solid rgba(223, 177, 91, 0.22);
+    border-radius: 14px;
+    padding: 7px 6px 6px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.yay-kutusu {
+    position: relative;
+    width: 100%;
+    height: 82px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.yay-kutusu svg {
+    width: 100%;
+    height: 82px;
+    overflow: visible;
+}
+
+.yay-isim {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: rgba(11, 19, 43, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    white-space: nowrap;
+    z-index: 4;
+}
+
+.saat-satir {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    padding: 2px 3px 0 3px;
+}
+
+.durum-etiket {
+    margin-top: 3px;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+}
+
+.durum-acik {
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+}
+
+.durum-batti {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+}
+
+.kalan-metin {
+    margin-top: 3px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #fde68a;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.kalan-batis {
+    color: #f87171;
+}
+
+.kalan-dogus {
+    color: #4ade80;
+}
+
+.sirius-kart {
+    margin: 7px auto 0 auto;
+    width: 100%;
+    max-width: 97%;
+    background: #121c36;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 14px;
+    padding: 6px 8px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sirius-ust {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+}
+
+.sirius-isim {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 8px;
+    background: rgba(11, 19, 43, 0.9);
+    border: 1px solid rgba(125, 211, 252, 0.32);
+    color: #7dd3fc;
+    white-space: nowrap;
+}
+
+.sirius-yay-kutusu {
+    position: relative;
+    width: 100%;
+    height: 62px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sirius-yay-kutusu svg {
+    width: 100%;
+    height: 62px;
+    overflow: visible;
+}
+
+.sirius-alt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    padding: 2px 2px 0 2px;
+}
+
+.telefon-saat-kutu {
+    margin-top: 7px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #121c36;
+    border: 1px solid rgba(223, 177, 91, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.telefon-saat-deger {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #dfb15b;
+    letter-spacing: 0.6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.zaman-bar {
+    margin-top: 7px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    background: #121c36;
+    border: 1px solid rgba(223, 177, 91, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.zk-yon-btn {
+    width: 36px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: rgba(223, 177, 91, 0.12);
+    border: 1px solid rgba(223, 177, 91, 0.4);
+    color: #f4d28a;
+    font-size: 12.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zk-yon-btn:active {
+    background: rgba(223, 177, 91, 0.28);
+}
+
+.zk-yon-btn.aktif {
+    background: rgba(223, 177, 91, 0.28);
+    border-color: #dfb15b;
+    color: #fde68a;
+}
+
+.zk-orta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 8px;
+}
+
+.zk-orta:active {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.zk-tarih-metin {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.zk-tarih-ok {
+    font-size: 14px;
+    color: #f4d28a;
+    line-height: 1;
+    transform: translateY(0.5px);
+    flex-shrink: 0;
+}
+
+.zk-hiz-rozet {
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: rgba(223, 177, 91, 0.2);
+    color: #fde68a;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.zk-canli-btn {
+    flex-shrink: 0;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 9px;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #86efac;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.zk-canli-btn:active {
+    background: rgba(34, 197, 94, 0.3);
+}
+
+.zk-canli-btn.aktif {
+    background: rgba(34, 197, 94, 0.28);
+    border-color: #4ade80;
+    color: #dcfce7;
+}
+
+.tarih-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+}
+
+.tarih-modal-overlay.acik {
+    display: flex;
+}
+
+.tarih-modal-kutu {
+    width: 100%;
+    max-width: 320px;
+    background: #121c36;
+    border: 1.5px solid #dfb15b;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+}
+
+.tarih-modal-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: rgba(223, 177, 91, 0.12);
+    border-bottom: 1px solid rgba(223, 177, 91, 0.25);
+    color: #dfb15b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tarih-modal-govde {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tarih-modal-input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(223, 177, 91, 0.45);
+    background: #0b132b;
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    color-scheme: dark;
+}
+
+.tarih-modal-aksiyon {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.tarih-modal-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+}
+
+.tarih-modal-btn.onay {
+    border-color: #dfb15b;
+    background: rgba(223, 177, 91, 0.25);
+    color: #fde68a;
+}
+
+.il-secici-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    z-index: 99;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+}
+
+.il-secici-overlay.acik {
+    display: flex;
+}
+
+.il-secici-kutu {
+    width: 100%;
+    max-width: 340px;
+    max-height: 82vh;
+    background: #121c36;
+    border: 1.5px solid #dfb15b;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85);
+}
+
+.il-secici-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: rgba(223, 177, 91, 0.12);
+    border-bottom: 1px solid rgba(223, 177, 91, 0.25);
+    color: #dfb15b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.il-kapat-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.il-arama-kutu {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.il-arama-kutu input {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(223, 177, 91, 0.4);
+    background: #0b132b;
+    color: #ffffff;
+    font-size: 12.5px;
+    outline: none;
+}
+
+.il-liste {
+    overflow-y: auto;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.il-oge {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+    border-radius: 8px;
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.il-oge.aktif {
+    background: rgba(223, 177, 91, 0.25);
+    border-color: #dfb15b;
+    color: #fde68a;
+    font-weight: 700;
+}
+
+[id^="nokta-"] {
+    will-change: transform;
+}
+</style>
+</head>
+<body>
+<div class="panel-baslik">gezeryolu TAKİP PANELİ</div>
+<div class="yay-grid" id="yay-grid"></div>
+
+<div class="sirius-kart" id="sirius-kart">
+    <div class="sirius-ust">
+        <span class="sirius-isim">(Şira) (Gelavıj) (Ak Yıldız) (Sirius)</span>
+    </div>
+    <div class="sirius-yay-kutusu">
+        <svg viewBox="0 0 280 62">
+            <line x1="12" y1="32" x2="268" y2="32" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3,2"/>
+            <path d="M 262 32 Q 140 56 18 32" fill="none" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="3,3" stroke-linecap="round"/>
+            <path d="M 18 32 Q 140 7 262 32" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+            <g id="nokta-sirius" transform="translate(18, 32)">
+                <polygon points="0,-7.5 2,-2 7.5,0 2,2 0,7.5 -2,2 -7.5,0 -2,-2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.95"/>
+                <polygon points="0,-5.4 1.5,-1.5 5.4,0 1.5,1.5 0,5.4 -1.5,1.5 -5.4,0 -1.5,-1.5" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="0.7" transform="rotate(45)"/>
+                <circle cx="0" cy="0" r="2.5" fill="#ffffff"/>
+            </g>
+        </svg>
+    </div>
+    <div class="sirius-alt">
+        <span id="dogus-sirius">↑ --:--</span>
+        <span id="durum-sirius" class="durum-etiket durum-batti" style="margin-top:0;">Şuan Batmış</span>
+        <span id="batis-sirius">↓ --:--</span>
+    </div>
+    <div id="kalan-sirius" class="kalan-metin">Kalan: --:--</div>
+</div>
+
+<div class="il-satir">
+    <button type="button" id="il-sec-buton" class="il-sec-buton">Hakkari ▾</button>
+</div>
+
+<div class="telefon-saat-kutu">
+    <span>Şuanki Saat:</span>
+    <span id="telefon-saati" class="telefon-saat-deger">--:--:--</span>
+</div>
+
+<div class="zaman-bar" id="zaman-bar">
+    <button type="button" class="zk-yon-btn" id="zk-geri" title="Geri Sar (Dokundukça Hızlanır)">⬅️</button>
+    <div class="zk-orta" id="zk-tarih-sec" title="Tarih ve Saat Seç">
+        <span id="zk-tarih-metin" class="zk-tarih-metin">-- --- ----</span>
+        <span class="zk-tarih-ok" aria-hidden="true">▾</span>
+        <span id="zk-hiz-rozet" class="zk-hiz-rozet" style="display:none;"></span>
+    </div>
+    <button type="button" class="zk-canli-btn aktif" id="zk-canli" title="Canlı Saate Dön">Canlı</button>
+    <button type="button" class="zk-yon-btn" id="zk-ileri" title="İleri Sar (Dokundukça Hızlanır)">➡️</button>
+</div>
+
+<div id="tarih-modal-overlay" class="tarih-modal-overlay">
+    <div class="tarih-modal-kutu">
+        <div class="tarih-modal-ust">
+            <span>Tarih ve Saat Seç</span>
+            <button type="button" id="tarih-modal-kapat" class="il-kapat-btn">&times;</button>
+        </div>
+        <div class="tarih-modal-govde">
+            <input type="datetime-local" id="tarih-modal-input" class="tarih-modal-input">
+            <div class="tarih-modal-aksiyon">
+                <button type="button" id="tarih-modal-iptal" class="tarih-modal-btn">İptal</button>
+                <button type="button" id="tarih-modal-onay" class="tarih-modal-btn onay">Uygula</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="il-secici-overlay" class="il-secici-overlay">
+    <div class="il-secici-kutu">
+        <div class="il-secici-ust">
+            <span>Şuanki İlini Seç (🇹🇷)</span>
+            <button type="button" id="il-kapat-btn" class="il-kapat-btn">&times;</button>
+        </div>
+        <div class="il-arama-kutu">
+            <input type="text" id="il-arama-input" placeholder="gezeryolu ile ara..." autocomplete="off">
+        </div>
+        <div id="il-liste" class="il-liste"></div>
+    </div>
+</div>
+
+<script>
+const ILLER_KOORDINAT = {
+    "Adana": [37.0000, 35.3213], "Adıyaman": [37.7648, 38.2786], "Afyonkarahisar": [38.7507, 30.5567],
+    "Ağrı": [39.7191, 43.0503], "Aksaray": [38.3687, 34.0370], "Amasya": [40.6499, 35.8353],
+    "Ankara": [39.9334, 32.8597], "Antalya": [36.8969, 30.7133], "Ardahan": [41.1105, 42.7022],
+    "Artvin": [41.1828, 41.8183], "Aydın": [37.8560, 27.8416], "Balıkesir": [39.6484, 27.8826],
+    "Bartın": [41.6344, 32.3375], "Batman": [37.8812, 41.1351], "Bayburt": [40.2552, 40.2249],
+    "Bilecik": [40.0567, 30.0665], "Bingöl": [38.8854, 40.4966], "Bitlis": [38.4006, 42.1095],
+    "Bolu": [40.7360, 31.6061], "Burdur": [37.7203, 30.2908], "Bursa": [40.1885, 29.0610],
+    "Çanakkale": [40.1553, 26.4142], "Çankırı": [40.6013, 33.6134], "Çorum": [40.5506, 34.9556],
+    "Denizli": [37.7765, 29.0864], "Diyarbakır": [37.9144, 40.2306], "Düzce": [40.8438, 31.1565],
+    "Edirne": [41.6818, 26.5623], "Elazığ": [38.6810, 39.2264], "Erzincan": [39.7500, 39.5000],
+    "Erzurum": [39.9000, 41.2700], "Eskişehir": [39.7767, 30.5206], "Gaziantep": [37.0662, 37.3833],
+    "Giresun": [40.9128, 38.3895], "Gümüşhane": [40.4386, 39.5086], "Hakkari": [37.5833, 43.7333],
+    "Hatay": [36.4018, 36.3498], "Iğdır": [39.9167, 44.0333], "Isparta": [37.7648, 30.5566],
+    "İstanbul": [41.0082, 28.9784], "İzmir": [38.4237, 27.1428], "Kahramanmaraş": [37.5858, 36.9371],
+    "Karabük": [41.2061, 32.6204], "Karaman": [37.1759, 33.2287], "Kars": [40.6013, 43.0975],
+    "Kastamonu": [41.3887, 33.7827], "Kayseri": [38.7312, 35.4787], "Kırıkkale": [39.8468, 33.5153],
+    "Kırklareli": [41.7333, 27.2167], "Kırşehir": [39.1425, 34.1709], "Kilis": [36.7184, 37.1212],
+    "Kocaeli": [40.8533, 29.8815], "Konya": [37.8746, 32.4932], "Kütahya": [39.4167, 29.9833],
+    "Malatya": [38.3552, 38.3095], "Manisa": [38.6191, 27.4289], "Mardin": [37.3212, 40.7245],
+    "Mersin": [36.8121, 34.6415], "Muğla": [37.2153, 28.3636], "Muş": [38.9462, 41.7539],
+    "Nevşehir": [38.6939, 34.6857], "Niğde": [37.9667, 34.6833], "Ordu": [40.9839, 37.8764],
+    "Osmaniye": [37.0742, 36.2478], "Rize": [41.0201, 40.5234], "Sakarya": [40.6940, 30.4358],
+    "Samsun": [41.2867, 36.3300], "Siirt": [37.9333, 41.9500], "Sinop": [42.0231, 35.1531],
+    "Sivas": [39.7477, 37.0179], "Şanlıurfa": [37.1591, 38.7969], "Şırnak": [37.4187, 42.4918],
+    "Tekirdağ": [40.9833, 27.5167], "Tokat": [40.3167, 36.5500], "Trabzon": [41.0027, 39.7168],
+    "Tunceli": [39.1079, 39.5401], "Uşak": [38.6823, 29.4082], "Van": [38.4891, 43.4089],
+    "Yalova": [40.6500, 29.2667], "Yozgat": [39.8181, 34.8147], "Zonguldak": [41.4564, 31.7987],
+    "Yukarı Güleç Köy": [37.1888, 44.4676]
+};
+
+const TZ = 3;
+const KAYIT_ANAHTARI = "gezeryolu_gok_cisimleri_secili_il";
+
+const YUKARI_GULES_MERKEZ = { lat: 37.1888, lng: 44.4676, ele: 1580 };
+const YUKARI_GULES_BATI_VARSAYILAN_DERECE = 3.0;
+
+// bati.gpx - 116 nokta (lat, lon, ele) [DOKUNULMADI]
+const YUKARI_GULES_BATI_GPX = [
+    [37.155573,44.3787401,1944.514],[37.1554867,44.3786203,1951.677],[37.1554038,44.3784894,1959.183],[37.1553295,44.3783568,1967.814],
+    [37.1552364,44.3782275,1976.44],[37.1551536,44.3780866,1984.674],[37.1550663,44.3779487,1992.269],[37.1549876,44.3778131,1999.343],
+    [37.1549249,44.3776669,2001.567],[37.154924,44.3776091,2001.984],[37.1548339,44.3774627,2006.005],[37.1547399,44.37734,2010.835],
+    [37.154649,44.3772167,2013.275],[37.1545882,44.3771306,2014.108],[37.1545476,44.3769678,2016.168],[37.1544853,44.3768062,2020.093],
+    [37.154429,44.3766578,2023.889],[37.1544419,44.3764918,2027.125],[37.1544124,44.3763306,2030.192],[37.1543852,44.3761691,2033.872],
+    [37.1543604,44.3760022,2038.166],[37.1543602,44.3758954,2040.975],[37.154342,44.3757192,2046.025],[37.1543105,44.3755583,2050.885],
+    [37.1542832,44.3753986,2055.535],[37.1542369,44.3752398,2060.383],[37.1542335,44.3752147,2060.886],[37.1541775,44.3750688,2065.172],
+    [37.1541041,44.3749203,2067.733],[37.1540217,44.3747776,2070.447],[37.1539596,44.3746757,2072.483],[37.1538841,44.374539,2074.944],
+    [37.1538043,44.3743911,2075.892],[37.1537251,44.3742635,2077.119],[37.1536287,44.3741564,2080.556],[37.1536081,44.374132,2081.216],
+    [37.1535289,44.373971,2082.684],[37.1534457,44.3738384,2085.436],[37.1533756,44.3737022,2088.962],[37.1533124,44.3735729,2092.283],
+    [37.1532336,44.3734161,2095.062],[37.1531533,44.373288,2099.172],[37.1530669,44.3731563,2104.382],[37.1529727,44.3730314,2108.013],
+    [37.1529151,44.3729584,2110.122],[37.1528232,44.3728033,2115.955],[37.1527393,44.3726668,2119.637],[37.1526517,44.3725334,2122.525],
+    [37.1525628,44.3724065,2126.086],[37.1525317,44.3723571,2127.708],[37.1524441,44.3722223,2131.595],[37.1523537,44.3720947,2135.636],
+    [37.1522668,44.3719733,2141.716],[37.1521676,44.371869,2146.147],[37.1521659,44.3718682,2146.184],[37.1520667,44.3717299,2151.789],
+    [37.1519636,44.371613,2156.631],[37.1518506,44.3715079,2159.937],[37.1518298,44.3714867,2160.758],[37.1517337,44.3713517,2165.125],
+    [37.1516323,44.3712318,2167.784],[37.1515245,44.3711302,2171.045],[37.1514933,44.3711174,2172.202],[37.1514029,44.3709969,2172.884],
+    [37.1512927,44.3708798,2173.599],[37.1511835,44.3707846,2175.679],[37.151128,44.3707482,2177.115],[37.1510427,44.3706199,2176.38],
+    [37.1509262,44.3704987,2175.428],[37.1508132,44.3703848,2173.552],[37.1507051,44.3702851,2170.261],[37.1507014,44.3702719,2169.839],
+    [37.1506048,44.3701284,2163.977],[37.150503,44.3699918,2159.454],[37.1503995,44.3698713,2157.192],[37.1502919,44.3697516,2156.355],
+    [37.1502364,44.3697024,2156.592],[37.1501683,44.369554,2154.657],[37.1501142,44.3694042,2152.933],[37.1500624,44.3692423,2150.883],
+    [37.1500541,44.3691732,2149.447],[37.1500328,44.3690081,2146.787],[37.1499988,44.3688517,2145.348],[37.1499526,44.3686981,2143.131],
+    [37.1499581,44.3686835,2142.795],[37.1499219,44.3684876,2140.065],[37.1498923,44.3683169,2137.999],[37.1498745,44.3681709,2136.658],
+    [37.1498505,44.3680081,2134.947],[37.1498408,44.3678384,2132.894],[37.1498359,44.3676756,2130.56],[37.1498458,44.3675061,2127.763],
+    [37.1498494,44.3674941,2127.501],[37.1498407,44.3673316,2124.172],[37.1498359,44.3671653,2120.678],[37.14983,44.3670028,2117.191],
+    [37.1498367,44.366874,2114.331],[37.1498158,44.3666909,2111.434],[37.1497869,44.3665193,2110.597],[37.1497692,44.3663507,2109.979],
+    [37.149767,44.3663078,2109.888],[37.149759,44.3661339,2109.504],[37.1497474,44.3659665,2108.777],[37.1497347,44.3657986,2108.104],
+    [37.1497114,44.3656391,2107.672],[37.1497094,44.3656457,2107.728],[37.1496844,44.3654702,2106.92],[37.1496504,44.3653028,2106.662],
+    [37.1496198,44.3651351,2107.267],[37.1495862,44.3649776,2108.447],[37.1495664,44.3648173,2109.418],[37.1495404,44.3646578,2110.698],
+    [37.1495431,44.3646347,2110.652],[37.1495768,44.36431,2109.989],[37.1496121,44.3639801,2109.37],[37.1496617,44.3636611,2108.602],
+    [37.1496785,44.3636044,2108.3],[37.1497138,44.3632792,2109.548],[37.1497435,44.3629569,2109.785],[37.1497706,44.3628667,2108.648],
+    [37.1498127,44.3625319,2105.295],[37.1498226,44.3622081,2102.121],[37.1498359,44.3618787,2098.19],[37.1498263,44.3615578,2095.562],
+    [37.1498595,44.3612362,2093.836],[37.1498797,44.3608956,2094.986],[37.1499227,44.3605702,2097.225],[37.149931,44.3605428,2097.254],
+    [37.1500236,44.3602348,2095.826],[37.1500508,44.3601445,2094.064]
+];
+
+// dogu.gpx - 183 nokta (lat, lon, ele) [DOKUNULMADI]
+const YUKARI_GULES_DOGU_GPX = [
+    [37.1940823,44.479257,2011.894],[37.1939149,44.4794636,2018.856],[37.1937353,44.4796549,2018.87],[37.1935387,44.4798171,2027.742],
+    [37.1933326,44.4799336,2038.881],[37.1931144,44.4800003,2040.44],[37.1930081,44.4800663,2043.434],[37.192795,44.4802062,2050.519],
+    [37.1925917,44.4803261,2056.113],[37.1923851,44.4804812,2059.034],[37.1921659,44.4805711,2057.107],[37.191961,44.4807047,2055.853],
+    [37.1917681,44.4808711,2061.157],[37.1915754,44.4810165,2065.468],[37.1913667,44.4810789,2068.362],[37.1911971,44.4813119,2074.701],
+    [37.1909951,44.481489,2077.886],[37.1908192,44.4816721,2081.742],[37.1906335,44.4818558,2084.294],[37.1904676,44.4820485,2091.117],
+    [37.1903073,44.4822551,2103.314],[37.1901412,44.4824482,2109.534],[37.1900041,44.4826756,2114.778],[37.1898875,44.4829169,2120.793],
+    [37.1897462,44.4831396,2128.258],[37.1896659,44.4832317,2131.07],[37.1894991,44.4834488,2137.256],[37.1893418,44.4836621,2140.768],
+    [37.1891968,44.4838966,2145.396],[37.1890677,44.4841345,2153.849],[37.1890362,44.4841841,2156.028],[37.1889722,44.484476,2172.37],
+    [37.1887057,44.4852788,2199.74],[37.1883652,44.4860394,2234.503],[37.1881223,44.486784,2270.07],[37.1878118,44.4878513,2346.385],
+    [37.1877467,44.4890173,2436.18],[37.1877796,44.4893174,2450.529],[37.1877849,44.4896145,2472.614],[37.1878753,44.4898742,2499.477],
+    [37.1879518,44.4901415,2520.016],[37.1880175,44.4904163,2527.059],[37.188077,44.4906939,2531.297],[37.1881586,44.4909563,2537.591],
+    [37.1882751,44.4912131,2546.095],[37.1883844,44.4914632,2552.354],[37.188486,44.4917231,2559.395],[37.1885328,44.491949,2567.247],
+    [37.1885546,44.4922449,2574.394],[37.1885754,44.4925297,2579.522],[37.1886392,44.4928156,2594.774],[37.1886858,44.4931009,2622.011],
+    [37.1887965,44.4933622,2643.734],[37.1888878,44.4936445,2659.69],[37.1889352,44.4939322,2671.747],[37.1889786,44.494214,2680.422],
+    [37.1890101,44.4943671,2687.57],[37.1889701,44.4949402,2717.44],[37.1889316,44.4955138,2726.466],[37.1888699,44.4960839,2724.249],
+    [37.1887828,44.496381,2717.071],[37.1886551,44.496939,2709.739],[37.1885278,44.4974827,2703.91],[37.1883607,44.4980191,2724.453],
+    [37.1882002,44.4985496,2741.364],[37.1880044,44.4990722,2765.098],[37.1879541,44.4992092,2777.103],[37.1877853,44.4997445,2827.067],
+    [37.1876376,44.5002996,2837.898],[37.1874763,44.5008407,2848.266],[37.1873043,44.5013829,2854.429],[37.1872134,44.5017799,2851.885],
+    [37.1869741,44.5023246,2858.049],[37.1867407,44.5028077,2850.907],[37.1864812,44.5032684,2843.431],[37.1862192,44.5037331,2850.393],
+    [37.1859717,44.504205,2865.357],[37.18574,44.5046938,2869.491],[37.1854307,44.5051312,2862.801],[37.1853594,44.505228,2862.382],
+    [37.1850233,44.5056716,2865.083],[37.1847528,44.5061417,2865.297],[37.1844732,44.5066017,2863.601],[37.1841496,44.507001,2864.049],
+    [37.1838499,44.5074278,2861.018],[37.1838385,44.5074295,2861.458],[37.1835559,44.5079017,2864.061],[37.1833809,44.5084328,2860.147],
+    [37.1833623,44.5084787,2859.659],[37.1831822,44.5089948,2888.091],[37.1828426,44.5093686,2920.806],[37.1827998,44.5094021,2925.616],
+    [37.1824579,44.509409,2943.589],[37.1823691,44.5094436,2947.14],[37.1820338,44.5093847,2961.592],[37.1819878,44.5093699,2963.224],
+    [37.181537,44.5093783,2984.081],[37.1811157,44.5096488,2997.215],[37.1810097,44.509758,2996.138],[37.1805939,44.5100003,2987.711],
+    [37.1801547,44.5102084,2986.718],[37.1797338,44.510413,2986.479],[37.1795828,44.5105791,2984.365],[37.1791467,44.5108172,2981.618],
+    [37.1786812,44.510848,2979.285],[37.1782307,44.5108888,2971.734],[37.1777868,44.5110403,2968.839],[37.1774779,44.5112147,2973.782],
+    [37.1772242,44.5113434,2972.166],[37.1770135,44.5114535,2970.958],[37.1766132,44.5117137,2968.759],[37.1765333,44.511771,2972.028],
+    [37.1763872,44.5120049,2980.981],[37.1760912,44.5123278,3011.05],[37.175872,44.5123707,3016.452],[37.1754291,44.5124788,3029.627],
+    [37.1750319,44.5125369,3043.015],[37.1745727,44.5125064,3045.077],[37.1744428,44.5125254,3046.057],[37.1742699,44.5125416,3051.907],
+    [37.1741011,44.5125339,3055.777],[37.1739302,44.5125427,3056.367],[37.1737614,44.5125026,3057.89],[37.1735947,44.5124569,3058.716],
+    [37.173436,44.5123775,3056.599],[37.1734157,44.5123643,3055.993],[37.1732533,44.5123016,3056.133],[37.1730918,44.5122362,3063.035],
+    [37.1729423,44.5121338,3068.034],[37.1728173,44.5120846,3074.408],[37.1726951,44.5119295,3077.601],[37.1726375,44.5118422,3079.976],
+    [37.1724499,44.5116645,3086.874],[37.1722685,44.5114952,3091.196],[37.1722643,44.5114815,3091.435],[37.1720838,44.5112823,3106.84],
+    [37.1719036,44.5111105,3117.836],[37.171695,44.510997,3116.725],[37.1714707,44.510929,3115.832],[37.171243,44.5109227,3114.628],
+    [37.171034,44.5109605,3114.348],[37.1709513,44.5110185,3114.0],[37.170787,44.5110642,3115.569],[37.1707585,44.511063,3117.163],
+    [37.1705474,44.5109581,3129.532],[37.1705353,44.5109516,3130.222],[37.1704362,44.5106939,3137.448],[37.1704119,44.5105408,3139.31],
+    [37.1702779,44.5103103,3142.467],[37.1702584,44.5101007,3141.131],[37.1701524,44.5098472,3149.112],[37.1700552,44.5095815,3160.966],
+    [37.1699564,44.5093204,3168.489],[37.1698406,44.5090784,3174.121],[37.1697188,44.5088332,3179.775],[37.1695828,44.5086018,3181.962],
+    [37.1694211,44.5083926,3183.967],[37.1692241,44.5082576,3178.9],[37.1690145,44.5081567,3180.453],[37.1688024,44.5080493,3186.805],
+    [37.1687813,44.5080392,3186.841],[37.1685555,44.5079686,3188.174],[37.1683231,44.5079225,3188.862],[37.1680999,44.5078415,3188.578],
+    [37.1678801,44.507783,3187.39],[37.1676565,44.5077341,3183.07],[37.1674468,44.507629,3183.351],[37.1673135,44.5075419,3187.896],
+    [37.1670716,44.5075398,3193.064],[37.1668383,44.5075181,3196.414],[37.1666159,44.5074424,3194.125],[37.1664041,44.5073208,3189.268],
+    [37.1661773,44.5072546,3184.985],[37.1659602,44.5071712,3179.901],[37.1658697,44.5071045,3177.003],[37.1656519,44.5070175,3169.43],
+    [37.1654232,44.5069126,3162.12],[37.1652134,44.5068063,3153.152],[37.1650023,44.5066661,3149.027],[37.1647928,44.506542,3140.347],
+    [37.1645878,44.5064094,3128.837],[37.1643796,44.5062867,3119.033],[37.1641571,44.5062174,3111.575],[37.1640023,44.5061572,3103.997],
+    [37.1637773,44.5060753,3091.743],[37.1635532,44.5059929,3081.093],[37.1633255,44.5059687,3073.744],[37.1631038,44.5058679,3067.109],
+    [37.1628819,44.505796,3060.659],[37.1626621,44.505691,3061.366],[37.1624397,44.5056311,3065.309],[37.162313,44.5054849,3062.236],
+    [37.1622398,44.505415,3057.026],[37.1620333,44.5052894,3049.522],[37.1618315,44.5051472,3041.542],[37.1616406,44.5049782,3030.857],
+    [37.1614523,44.5048095,3022.397],[37.1614379,44.5047759,3021.378],[37.1612949,44.5045515,3003.914],[37.1611902,44.5042896,2990.396],
+    [37.1611518,44.504092,2979.822],[37.1610197,44.5038342,2951.8],[37.1609232,44.5035786,2929.317],[37.1609165,44.5034443,2923.797],
+    [37.1608401,44.5031782,2922.829],[37.1608387,44.503164,2922.972],[37.1607666,44.5028914,2931.029],[37.1606976,44.5027133,2935.878],
+    [37.1605675,44.5024806,2936.534],[37.160466,44.5022169,2938.839],[37.1604549,44.5021957,2938.949],[37.160351,44.5019394,2942.299],
+    [37.1602424,44.5016837,2953.362],[37.1601099,44.5014732,2961.27],[37.1600184,44.5012114,2972.402],[37.1600032,44.5009252,2986.97],
+    [37.1599854,44.500857,2990.052],[37.1598398,44.5006415,2987.689],[37.1596925,44.5004243,2989.838],[37.1596101,44.5002072,2992.987],
+    [37.1595894,44.4999231,3000.379],[37.1594963,44.4996624,3005.5],[37.1594626,44.4996349,3006.073],[37.1593551,44.4993706,3010.006],
+    [37.1592618,44.499107,3016.201],[37.1591439,44.4988578,3024.592],[37.1590907,44.4986388,3024.214],[37.1589649,44.4984024,3026.166],
+    [37.158812,44.4981829,3032.17],[37.1586859,44.497932,3037.409],[37.15853,44.4977161,3046.061],[37.1584053,44.4974759,3053.641],
+    [37.1583228,44.4972062,3057.455],[37.1582694,44.4970637,3054.061],[37.1583357,44.4967902,3048.437],[37.1583809,44.4965104,3041.698],
+    [37.1583985,44.49631,3036.169],[37.1584497,44.4960133,3018.016],[37.1585123,44.4957305,3001.041],[37.1585904,44.4954598,2990.467],
+    [37.1587459,44.4952417,2982.065],[37.1588885,44.4950237,2976.092],[37.1589698,44.494756,2964.563],[37.1590529,44.4944857,2958.796],
+    [37.1591867,44.49425,2957.809],[37.1592409,44.4941547,2957.219],[37.1593917,44.4939422,2956.756],[37.1595527,44.4937415,2956.067],
+    [37.1597216,44.4935307,2956.259],[37.1598878,44.4933335,2947.831],[37.1600104,44.4930888,2938.417],[37.1602027,44.4929345,2927.606],
+    [37.1603916,44.4928368,2918.204],[37.1605388,44.4925951,2916.208],[37.1607033,44.4923817,2915.319],[37.1608721,44.4921795,2909.048],
+    [37.1610321,44.4919675,2892.787],[37.1610222,44.4916758,2882.483],[37.1610709,44.4913979,2866.471],[37.1611449,44.491114,2853.673],
+    [37.1612654,44.4908732,2841.524],[37.1613948,44.490631,2835.919],[37.1614406,44.4904984,2836.736],[37.1614845,44.4903655,2836.271],
+    [37.1615237,44.490232,2834.299],[37.1615915,44.4901122,2829.487],[37.1616404,44.4899816,2825.186],[37.1616819,44.4898496,2817.444],
+    [37.1617024,44.4897773,2813.793],[37.1617203,44.4896344,2807.996],[37.161748,44.4894877,2803.257],[37.1617727,44.4893458,2798.749],
+    [37.1617976,44.489196,2793.877],[37.1618167,44.4890477,2786.862],[37.1618451,44.4889048,2779.73],[37.1618765,44.4887677,2770.923],
+    [37.1619142,44.4886301,2762.341],[37.1619342,44.4884903,2751.391],[37.1619591,44.4884095,2744.246],[37.1619654,44.4882635,2732.682],
+    [37.1619778,44.4881169,2722.079],[37.1619787,44.4879721,2716.727],[37.1619798,44.4878304,2714.88],[37.1619777,44.4876837,2715.638],
+    [37.1619557,44.487545,2718.751],[37.1619158,44.4874738,2720.384],[37.1618572,44.4873441,2721.151],[37.1618136,44.4872089,2721.257],
+    [37.1617532,44.4870845,2719.364],[37.1616883,44.4869684,2717.425],[37.161637,44.4868428,2709.886],[37.1615864,44.4867158,2700.458],
+    [37.1615615,44.4865702,2689.816],[37.1615567,44.4865349,2687.148],[37.1615596,44.4863923,2677.229],[37.1615929,44.4862564,2669.612],
+    [37.1616466,44.486148,2664.647],[37.1616882,44.4860002,2660.034],[37.1617169,44.4858585,2656.416],[37.1617468,44.4857128,2655.428],
+    [37.1617636,44.4855699,2653.8],[37.1617875,44.4854301,2651.728],[37.1618237,44.4852911,2649.188],[37.1618502,44.4851477,2642.271],
+    [37.1618639,44.4850133,2635.392],[37.161891,44.4848725,2627.57],[37.1619283,44.4847338,2620.188],[37.161982,44.484604,2614.292],
+    [37.1620205,44.4844708,2608.098],[37.1620352,44.4843299,2602.159],[37.1620604,44.484188,2596.792],[37.1620968,44.4840466,2593.033],
+    [37.1621363,44.4839472,2591.327],[37.1621672,44.4838002,2587.439],[37.162217,44.4836722,2584.949],[37.1622754,44.4835425,2582.15],
+    [37.1623187,44.4834089,2578.213],[37.162355,44.483274,2573.005],[37.1623927,44.4831403,2566.515],[37.1624535,44.4830224,2560.848],
+    [37.1624489,44.4828804,2551.612],[37.1624587,44.4827383,2543.074],[37.1624594,44.4825918,2535.921],[37.1624895,44.4824507,2529.345],
+    [37.1625018,44.4823075,2524.046],[37.1625174,44.4821667,2518.238],[37.1625241,44.4820232,2511.72],[37.1625785,44.481898,2503.687],
+    [37.1626271,44.4818657,2500.087]
+];
+
+let seciliIl = "Hakkari";
+try {
+    const kayitli = localStorage.getItem(KAYIT_ANAHTARI);
+    if (kayitli && ILLER_KOORDINAT[kayitli]) seciliIl = kayitli;
+} catch (e) {}
+
+const HIZ_KADEMELERI = [10, 25, 100, 200];
+const AYLAR_TR = [
+    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+];
+
+let simuleAktif = false;
+let simuleZamanMs = Date.now();
+let sonFrameMs = performance.now();
+let yonKademe = 0;
+let kademeIndex = 0;
+
+const GECIS_ONBELLEK = new Map();
+
+function toRad(d) { return d * Math.PI / 180; }
+function toDeg(r) { return r * 180 / Math.PI; }
+function norm360(deg) { return ((deg % 360) + 360) % 360; }
+function mod24(x) { return ((x % 24) + 24) % 24; }
+
+function mesafeVeAzimut(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const p1 = toRad(lat1), p2 = toRad(lat2);
+    const dp = toRad(lat2 - lat1);
+    const dl = toRad(lon2 - lon1);
+    const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    const mesafe = 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    const y = Math.sin(dl) * Math.cos(p2);
+    const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    return { mesafe, az: norm360(toDeg(Math.atan2(y, x))) };
+}
+
+function ufukProfiliHazirla(noktalar) {
+    return noktalar.map(([lat, lon, ele]) => {
+        const { mesafe, az } = mesafeVeAzimut(YUKARI_GULES_MERKEZ.lat, YUKARI_GULES_MERKEZ.lng, lat, lon);
+        return { az, aci: toDeg(Math.atan2(ele - YUKARI_GULES_MERKEZ.ele, Math.max(1, mesafe))) };
+    }).sort((a, b) => a.az - b.az);
+}
+
+const YUKARI_GULES_DOGU_PROFIL = ufukProfiliHazirla(YUKARI_GULES_DOGU_GPX);
+const YUKARI_GULES_BATI_PROFIL = ufukProfiliHazirla(YUKARI_GULES_BATI_GPX);
+
+function aciFarki(a, b) {
+    let d = Math.abs(norm360(a) - norm360(b)) % 360;
+    return d > 180 ? 360 - d : d;
+}
+
+function enterpolasyonluAci(profil, azDeg, maxBoslukDeg) {
+    if (!profil.length) return null;
+    const az = norm360(azDeg);
+    let enYakinIdx = 0;
+    let minFark = aciFarki(az, profil[0].az);
+    for (let i = 1; i < profil.length; i++) {
+        const f = aciFarki(az, profil[i].az);
+        if (f < minFark) { minFark = f; enYakinIdx = i; }
+    }
+    if (minFark > maxBoslukDeg) return null;
+    const solIdx = Math.max(0, enYakinIdx - 1);
+    const sagIdx = Math.min(profil.length - 1, enYakinIdx + 1);
+    const p1 = profil[solIdx], p2 = profil[sagIdx];
+    if (solIdx === sagIdx || Math.abs(p2.az - p1.az) < 1e-6) return profil[enYakinIdx].aci;
+    const t = Math.max(0, Math.min(1, (az - p1.az) / (p2.az - p1.az)));
+    return p1.aci + t * (p2.aci - p1.aci);
+}
+
+function yukariGulesUfukYuksekligiDeg(azDeg, olayTipi) {
+    const az = norm360(azDeg);
+    const doguMu = (olayTipi === "dogus") || (az >= 0 && az < 180);
+    if (doguMu) {
+        const doguAci = enterpolasyonluAci(YUKARI_GULES_DOGU_PROFIL, az, 6.0);
+        if (doguAci !== null) return doguAci;
+        let enYakin = YUKARI_GULES_DOGU_PROFIL[0];
+        let minFark = aciFarki(az, enYakin.az);
+        for (let i = 1; i < YUKARI_GULES_DOGU_PROFIL.length; i++) {
+            const f = aciFarki(az, YUKARI_GULES_DOGU_PROFIL[i].az);
+            if (f < minFark) { minFark = f; enYakin = YUKARI_GULES_DOGU_PROFIL[i]; }
+        }
+        return enYakin.aci;
+    }
+    const batiAci = enterpolasyonluAci(YUKARI_GULES_BATI_PROFIL, az, 1.5);
+    return batiAci !== null ? batiAci : YUKARI_GULES_BATI_VARSAYILAN_DERECE;
+}
+
+function aktifTarihAl(nowPerf) {
+    const nowReal = Date.now();
+    if (!simuleAktif) { sonFrameMs = nowPerf; return new Date(nowReal); }
+    const deltaMs = Math.min(250, Math.max(0, nowPerf - sonFrameMs));
+    sonFrameMs = nowPerf;
+    if (yonKademe !== 0) {
+        const carpan = HIZ_KADEMELERI[kademeIndex] || 10;
+        simuleZamanMs += yonKademe * carpan * 60 * deltaMs;
+    }
+    return new Date(simuleZamanMs);
+}
+
+function tarihYaziliFormat(d) { return `${d.getDate()} ${AYLAR_TR[d.getMonth()]} ${d.getFullYear()}`; }
+function inputTarihFormatla(d) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function zamanBarGuncelle(d) {
+    const metinEl = document.getElementById("zk-tarih-metin");
+    const rozetEl = document.getElementById("zk-hiz-rozet");
+    const geriBtn = document.getElementById("zk-geri");
+    const ileriBtn = document.getElementById("zk-ileri");
+    const canliBtn = document.getElementById("zk-canli");
+    if (metinEl) metinEl.textContent = tarihYaziliFormat(d);
+    if (geriBtn) geriBtn.classList.toggle("aktif", yonKademe < 0);
+    if (ileriBtn) ileriBtn.classList.toggle("aktif", yonKademe > 0);
+    if (canliBtn) canliBtn.classList.toggle("aktif", !simuleAktif);
+    if (!rozetEl) return;
+    if (!simuleAktif) rozetEl.style.display = "none";
+    else if (yonKademe === 0) { rozetEl.style.display = "inline-block"; rozetEl.textContent = "Durdu"; }
+    else {
+        const carpan = HIZ_KADEMELERI[kademeIndex] || 10;
+        rozetEl.style.display = "inline-block";
+        rozetEl.textContent = `${yonKademe > 0 ? "+" : "-"}x${carpan}`;
+    }
+}
+
+function yonTusunaBas(yon) {
+    sonFrameMs = performance.now();
+    if (!simuleAktif) { simuleAktif = true; simuleZamanMs = Date.now(); yonKademe = yon; kademeIndex = 0; }
+    else if (yonKademe === yon) kademeIndex = (kademeIndex < HIZ_KADEMELERI.length - 1) ? kademeIndex + 1 : 0;
+    else { yonKademe = yon; kademeIndex = 0; }
+    guncelle(performance.now());
+}
+
+function canliyaDon() { simuleAktif = false; yonKademe = 0; kademeIndex = 0; sonFrameMs = performance.now(); guncelle(sonFrameMs); }
+function tarihModalAc() {
+    const overlay = document.getElementById("tarih-modal-overlay");
+    const input = document.getElementById("tarih-modal-input");
+    if (input) input.value = inputTarihFormatla(simuleAktif ? new Date(simuleZamanMs) : new Date());
+    if (overlay) overlay.classList.add("acik");
+}
+function tarihModalKapat() { const overlay = document.getElementById("tarih-modal-overlay"); if (overlay) overlay.classList.remove("acik"); }
+function aktifKoordinatAl() { const k = ILLER_KOORDINAT[seciliIl] || ILLER_KOORDINAT["Hakkari"]; return { lat: k[0], lng: k[1] }; }
+function ilButonMetniniGuncelle() { const btn = document.getElementById("il-sec-buton"); if (btn) btn.textContent = `${seciliIl} ▾`; }
+
+const INCE_AYAR_DK = {
+    varsayilan: { gunes: 0, ay: 0, venus: 0, jup: 0, sirius: 0 },
+    "Yukarı Güleç Köy": { gunes: 0, ay: 0, venus: 0, jup: 0, sirius: 0 }
+};
+
+function inceAyarDakikaAl(cisimId) {
+    const profil = INCE_AYAR_DK[seciliIl] || INCE_AYAR_DK.varsayilan;
+    return Number(profil[cisimId] ?? INCE_AYAR_DK.varsayilan[cisimId] ?? 0);
+}
+
+const CISIMLER = [
+    { id: "gunes", ad: "Güneş",   renk: "#f59e0b" },
+    { id: "ay",    ad: "Ay",      renk: "#e0f2fe" },
+    { id: "venus", ad: "Venüs",   renk: "#f8fafc" },
+    { id: "jup",   ad: "Jüpiter", renk: "#bfdbfe" }
+];
+
+function cisimSimgeSVG(id, renk) {
+    if (id === "gunes") {
+        return `<g id="nokta-${id}" transform="translate(16, 46)">
+            <line x1="0" y1="-9" x2="0" y2="-6.2" stroke="${renk}" stroke-width="1.4" stroke-linecap="round"/><line x1="0" y1="6.2" x2="0" y2="9" stroke="${renk}" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="-9" y1="0" x2="-6.2" y2="0" stroke="${renk}" stroke-width="1.4" stroke-linecap="round"/><line x1="6.2" y1="0" x2="9" y2="0" stroke="${renk}" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="-6.4" y1="-6.4" x2="-4.4" y2="-4.4" stroke="${renk}" stroke-width="1.3" stroke-linecap="round"/><line x1="4.4" y1="4.4" x2="6.4" y2="6.4" stroke="${renk}" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="6.4" y1="-6.4" x2="4.4" y2="-4.4" stroke="${renk}" stroke-width="1.3" stroke-linecap="round"/><line x1="-4.4" y1="4.4" x2="-6.4" y2="6.4" stroke="${renk}" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="4.5" fill="${renk}" stroke="#ffffff" stroke-width="1.1"/>
+        </g>`;
+    }
+    if (id === "ay") {
+        return `<g id="nokta-${id}" transform="translate(16, 46)">
+            <circle cx="0" cy="0" r="6.2" fill="#000000" stroke="${renk}" stroke-width="0.9" stroke-opacity="0.7"/>
+            <path id="ay-evre-yol" d="M 0 -6.2 A 6.2 6.2 0 1 1 0 6.2 A 6.2 6.2 0 1 1 0 -6.2 Z" fill="${renk}" stroke="#ffffff" stroke-width="0.45" stroke-linejoin="round"/>
+        </g>`;
+    }
+    if (id === "venus") {
+        return `<g id="nokta-${id}" transform="translate(16, 46)">
+            <circle cx="0" cy="0" r="5.2" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.9" stroke-opacity="0.6"/>
+            <path id="venus-evre-yol" d="M 0 -5.2 A 5.2 5.2 0 1 1 0 5.2 A 5.2 5.2 0 1 1 0 -5.2 Z" fill="${renk}" stroke="#cbd5e1" stroke-width="0.85" stroke-linejoin="round"/>
+        </g>`;
+    }
+    return `<g id="nokta-${id}" transform="translate(16, 46)"><circle cx="0" cy="0" r="5.6" fill="${renk}" stroke="#ffffff" stroke-width="1.1"/></g>`;
+}
+
+function kartlariOlustur() {
+    document.getElementById("yay-grid").innerHTML = CISIMLER.map(c => `
+        <div class="yay-kart">
+            <div class="yay-kutusu">
+                <span class="yay-isim" style="color:${c.renk};">${c.ad}</span>
+                <svg viewBox="0 0 140 82">
+                    <line x1="10" y1="46" x2="130" y2="46" stroke="rgba(255,255,255,0.24)" stroke-width="1" stroke-dasharray="3,2"/>
+                    <path id="alt-yay-${c.id}" d="M 124 46 Q 70 84 16 46" fill="none" stroke="${c.renk}" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="3,3" stroke-linecap="round"/>
+                    <path id="yay-${c.id}" d="M 16 46 Q 70 6 124 46" fill="none" stroke="${c.renk}" stroke-width="2.6" stroke-linecap="round"/>
+                    ${cisimSimgeSVG(c.id, c.renk)}
+                </svg>
+            </div>
+            <div class="saat-satir"><span id="dogus-${c.id}">--:--</span><span id="batis-${c.id}">--:--</span></div>
+            <div id="durum-${c.id}" class="durum-etiket durum-batti">Şuan Batmış</div>
+            <div id="kalan-${c.id}" class="kalan-metin">Doğuşa: --:--</div>
+        </div>
+    `).join("");
+}
+
+function yerelGeceYarisiJD(year, month, day) {
+    let y = year, m = month;
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    return (Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5) - (TZ / 24);
+}
+
+function yerelYildizZamaniDeg(jd, lng) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0;
+    return norm360(gmst + lng);
+}
+
+function gezegenHeliosentrikKonum(jd, tip) {
+    const T = (jd - 2451545.0) / 36525.0;
+    let a, e, inc, Om, L;
+    if (tip === "venus") {
+        a = 0.72333566 + 0.00000390 * T;
+        e = 0.00677672 - 0.00004107 * T;
+        inc = 3.39467606 - 0.00078890 * T;
+        Om = 76.67984255 - 0.27769418 * T;
+        L = 181.97909950 + 58517.81560260 * T;
+    } else {
+        a = 5.20441417 + 0.00020747 * T;
+        e = 0.04838624 - 0.00013253 * T;
+        inc = 1.30439695 - 0.00183714 * T;
+        Om = 100.47390909 + 0.20469106 * T;
+        L = 34.39644051 + 3034.74612775 * T;
+    }
+
+    const wBar = (tip === "venus") ? (131.60246718 + 0.00268329 * T) : (14.72847983 + 0.21252668 * T);
+    const M = toRad(norm360(L - wBar));
+    let E = M;
+    for (let i = 0; i < 10; i++) {
+        E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    }
+
+    const xv = a * (Math.cos(E) - e);
+    const yv = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    const r = Math.sqrt(xv * xv + yv * yv);
+    const v = Math.atan2(yv, xv);
+
+    const w = toRad(norm360(wBar - Om));
+    const omR = toRad(Om);
+    const iR = toRad(inc);
+
+    const x = r * (Math.cos(omR) * Math.cos(w + v) - Math.sin(omR) * Math.sin(w + v) * Math.cos(iR));
+    const y = r * (Math.sin(omR) * Math.cos(w + v) + Math.cos(omR) * Math.sin(w + v) * Math.cos(iR));
+    const z = r * (Math.sin(w + v) * Math.sin(iR));
+    return { x, y, z, r };
+}
+
+function gunesHeliosentrikKonum(jd) {
+    const d = jd - 2451545.0;
+    const T = d / 36525.0;
+    const g = toRad(norm360(357.52911 + 35999.05029 * T));
+    const q = norm360(280.46646 + 36000.76983 * T);
+    const lam = toRad(norm360(q + 1.914602 * Math.sin(g) + 0.019993 * Math.sin(2 * g)));
+    const r = 1.00014 - 0.01671 * Math.cos(g) - 0.00014 * Math.cos(2 * g);
+    return { x: r * Math.cos(lam), y: r * Math.sin(lam), z: 0, r, lam };
+}
+
+function yerelEfemerisEkvator(jd, tip) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const eps = toRad(23.439291 - 0.0130042 * T);
+
+    const sun = gunesHeliosentrikKonum(jd);
+    let p = gezegenHeliosentrikKonum(jd, tip);
+    let xg = p.x + sun.x;
+    let yg = p.y + sun.y;
+    let zg = p.z + sun.z;
+    const delta = Math.sqrt(xg * xg + yg * yg + zg * zg);
+    const tau = delta * 0.0057755183;
+    p = gezegenHeliosentrikKonum(jd - tau, tip);
+    xg = p.x + sun.x;
+    yg = p.y + sun.y;
+    zg = p.z + sun.z;
+
+    let lonDeg = norm360(toDeg(Math.atan2(yg, xg)));
+    let latDeg = toDeg(Math.atan2(zg, Math.sqrt(xg * xg + yg * yg)));
+
+    const Mv = toRad(norm360(50.4161 + 58517.8039 * T));
+    const Me = toRad(norm360(357.5291 + 35999.0503 * T));
+    const Mj = toRad(norm360(20.0202 + 3034.6879 * T));
+    const Ms = toRad(norm360(317.0207 + 1222.1138 * T));
+
+    if (tip === "venus") {
+        lonDeg += 0.0065 * Math.sin(2 * Mv - 2 * Me)
+                - 0.0042 * Math.sin(3 * Mv - 2 * Me)
+                + 0.0021 * Math.sin(Mv - Me)
+                - 0.0014 * Math.cos(2 * Mv - 3 * Me);
+        latDeg += 0.0008 * Math.sin(Mv - Me);
+    } else if (tip === "jup") {
+        lonDeg += 0.0180 * Math.sin(Mj - Ms)
+                - 0.0095 * Math.sin(2 * Mj - Ms)
+                + 0.0052 * Math.sin(Mj - 2 * Ms)
+                - 0.0031 * Math.cos(Mj - Me)
+                + 0.0018 * Math.sin(2 * Mj - 3 * Ms);
+        latDeg += 0.0011 * Math.sin(Mj - Ms)
+                - 0.0006 * Math.cos(Mj);
+    }
+
+    const omega = toRad(norm360(125.04452 - 1934.136261 * T));
+    const dPsi = -0.00478 * Math.sin(omega);
+    lonDeg = norm360(lonDeg + 1.396971 * T + dPsi);
+
+    const lon = toRad(lonDeg);
+    const lat = toRad(latDeg);
+    return {
+        raDeg: norm360(toDeg(Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps), Math.cos(lon)))),
+        dec: Math.asin(Math.sin(lat) * Math.cos(eps) + Math.cos(lat) * Math.sin(eps) * Math.sin(lon))
+    };
+}
+
+function cisimEkvator(jd, tip) {
+    if (tip === "sirius") return { raDeg: 101.287155, dec: toRad(-16.716116) };
+    const d = jd - 2451545.0;
+    const eps = toRad(23.439291 - 0.0130042 * (d / 36525.0));
+
+    if (tip === "gunes") {
+        const s = gunesHeliosentrikKonum(jd);
+        const lam = s.lam;
+        return {
+            raDeg: norm360(toDeg(Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)))),
+            dec: Math.asin(Math.sin(eps) * Math.sin(lam))
+        };
+    }
+
+    if (tip === "ay") {
+        const Lm = norm360(218.3164477 + 481267.88123421 * (d / 36525.0));
+        const D  = toRad(norm360(297.8501921 + 445267.1114034 * (d / 36525.0)));
+        const Ms = toRad(norm360(357.5291092 + 35999.0502909 * (d / 36525.0)));
+        const Mm = toRad(norm360(134.9633964 + 477198.8675055 * (d / 36525.0)));
+        const F  = toRad(norm360(93.2720950  + 483202.0175233 * (d / 36525.0)));
+        const lam = toRad(norm360(Lm + 6.288774 * Math.sin(Mm) + 1.274027 * Math.sin(2 * D - Mm) + 0.658314 * Math.sin(2 * D) + 0.213618 * Math.sin(2 * Mm) - 0.185116 * Math.sin(Ms) - 0.114332 * Math.sin(2 * F)));
+        const beta = toRad(5.128122 * Math.sin(F) + 0.280602 * Math.sin(Mm + F) + 0.277693 * Math.sin(Mm - F) + 0.173238 * Math.sin(2 * D - F));
+        return {
+            raDeg: norm360(toDeg(Math.atan2(Math.sin(lam) * Math.cos(eps) - Math.tan(beta) * Math.sin(eps), Math.cos(lam)))),
+            dec: Math.asin(Math.sin(beta) * Math.cos(eps) + Math.cos(beta) * Math.sin(eps) * Math.sin(lam))
+        };
+    }
+
+    return yerelEfemerisEkvator(jd, tip);
+}
+
+function ayEvreBilgisi(jd) {
+    const d = jd - 2451545.0;
+    const gSun = toRad(norm360(357.52911 + 35999.05029 * (d / 36525.0)));
+    const lamSun = norm360(280.46646 + 36000.76983 * (d / 36525.0) + 1.914602 * Math.sin(gSun) + 0.019993 * Math.sin(2 * gSun));
+    const Lm = norm360(218.3164477 + 481267.88123421 * (d / 36525.0));
+    const D  = toRad(norm360(297.8501921 + 445267.1114034 * (d / 36525.0)));
+    const Ms = toRad(norm360(357.5291092 + 35999.0502909 * (d / 36525.0)));
+    const Mm = toRad(norm360(134.9633964 + 477198.8675055 * (d / 36525.0)));
+    const F  = toRad(norm360(93.2720950  + 483202.0175233 * (d / 36525.0)));
+    const lamMoon = norm360(Lm + 6.288774 * Math.sin(Mm) + 1.274027 * Math.sin(2 * D - Mm) + 0.658314 * Math.sin(2 * D) + 0.213618 * Math.sin(2 * Mm) - 0.185116 * Math.sin(Ms) - 0.114332 * Math.sin(2 * F));
+    const farkDeg = norm360(lamMoon - lamSun);
+    return { aydinlanma: (1 - Math.cos(toRad(farkDeg))) / 2, buyuyor: farkDeg < 180 };
+}
+
+function ayEvreYoluGuncelle(jd) {
+    const yol = document.getElementById("ay-evre-yol");
+    if (!yol) return;
+    const r = 6.2, { aydinlanma, buyuyor } = ayEvreBilgisi(jd);
+    if (aydinlanma <= 0.015) { yol.setAttribute("d", "M 0 0"); return; }
+    if (aydinlanma >= 0.985) { yol.setAttribute("d", `M 0 ${-r} A ${r} ${r} 0 1 1 0 ${r} A ${r} ${r} 0 1 1 0 ${-r} Z`); return; }
+    const rx = Math.max(0.4, Math.abs(2 * aydinlanma - 1) * r), sisik = aydinlanma > 0.5;
+    yol.setAttribute("d", buyuyor
+        ? `M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} A ${rx} ${r} 0 0 ${sisik ? 1 : 0} 0 ${-r} Z`
+        : `M 0 ${-r} A ${r} ${r} 0 0 0 0 ${r} A ${rx} ${r} 0 0 ${sisik ? 0 : 1} 0 ${-r} Z`);
+}
+
+function venusEvreBilgisi(jd) {
+    const sun = gunesHeliosentrikKonum(jd);
+    const p = gezegenHeliosentrikKonum(jd, "venus");
+    const xg = p.x + sun.x;
+    const yg = p.y + sun.y;
+    const zg = p.z + sun.z;
+    const delta = Math.sqrt(xg * xg + yg * yg + zg * zg);
+    const r = p.r;
+    const rSun = sun.r;
+    const cosPhase = Math.max(-1, Math.min(1, (r * r + delta * delta - rSun * rSun) / (2 * r * delta)));
+    const lamSunDeg = norm360(toDeg(sun.lam));
+    const farkDeg = norm360(toDeg(Math.atan2(yg, xg)) - lamSunDeg);
+    return { aydinlanma: (1 + cosPhase) / 2, buyuyor: farkDeg < 180 };
+}
+
+function venusEvreYoluGuncelle(jd) {
+    const yol = document.getElementById("venus-evre-yol");
+    if (!yol) return;
+    const r = 5.2, { aydinlanma, buyuyor } = venusEvreBilgisi(jd);
+    if (aydinlanma <= 0.015) { yol.setAttribute("d", ""); return; }
+    if (aydinlanma >= 0.985) { yol.setAttribute("d", `M 0 ${-r} A ${r} ${r} 0 1 1 0 ${r} A ${r} ${r} 0 1 1 0 ${-r} Z`); return; }
+    const rx = Math.max(0.4, Math.abs(2 * aydinlanma - 1) * r), sisik = aydinlanma > 0.5;
+    yol.setAttribute("d", buyuyor
+        ? `M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} A ${rx} ${r} 0 0 ${sisik ? 1 : 0} 0 ${-r} Z`
+        : `M 0 ${-r} A ${r} ${r} 0 0 0 0 ${r} A ${rx} ${r} 0 0 ${sisik ? 0 : 1} 0 ${-r} Z`);
+}
+
+function azimutDeg(latR, dec, haR) {
+    return norm360(toDeg(Math.atan2(-Math.sin(haR), Math.tan(dec) * Math.cos(latR) - Math.sin(latR) * Math.cos(haR))));
+}
+
+function saatFormat(ondalikSaat) {
+    if (ondalikSaat === null || isNaN(ondalikSaat)) return "--:--";
+    let s = mod24(ondalikSaat), saat = Math.floor(s), dk = Math.round((s - saat) * 60);
+    if (dk === 60) { saat = (saat + 1) % 24; dk = 0; }
+    return `${String(saat).padStart(2, "0")}:${String(dk).padStart(2, "0")}`;
+}
+
+function kalanSureFormat(saatFarki) {
+    const toplamDk = Math.max(0, Math.round(saatFarki * 60));
+    const sa = Math.floor(toplamDk / 60), dk = toplamDk % 60;
+    return sa > 0 ? `${sa}sa ${String(dk).padStart(2, "0")}dk` : `${dk}dk`;
+}
+
+function kalanRenginiGuncelle(kalanEl, dogmusMu) {
+    if (!kalanEl) return;
+    kalanEl.classList.toggle("kalan-batis", dogmusMu);
+    kalanEl.classList.toggle("kalan-dogus", !dogmusMu);
+}
+
+function telefonSaatFormat(d) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function ustYayNoktasi(t) {
+    return {
+        x: (1 - t) * (1 - t) * 16 + 2 * (1 - t) * t * 70 + t * t * 124,
+        y: (1 - t) * (1 - t) * 46 + 2 * (1 - t) * t * 6  + t * t * 46
+    };
+}
+
+function altYayNoktasi(t) {
+    return {
+        x: (1 - t) * (1 - t) * 124 + 2 * (1 - t) * t * 70 + t * t * 16,
+        y: (1 - t) * (1 - t) * 46  + 2 * (1 - t) * t * 84 + t * t * 46
+    };
+}
+
+function siriusYayNoktasi(t, ust) {
+    return {
+        x: ust ? (1 - t) * (1 - t) * 18 + 2 * (1 - t) * t * 140 + t * t * 262 : (1 - t) * (1 - t) * 262 + 2 * (1 - t) * t * 140 + t * t * 18,
+        y: ust ? (1 - t) * (1 - t) * 32 + 2 * (1 - t) * t * 7   + t * t * 32  : (1 - t) * (1 - t) * 32  + 2 * (1 - t) * t * 56  + t * t * 32
+    };
+}
+
+function cisimDonguMotoru(tip, jdSimdi, simdiSaat, lat, lng) {
+    const latR = toRad(lat);
+    const yukariGulesAktif = (seciliIl === "Yukarı Güleç Köy");
+    const baseH0Deg = (tip === "gunes") ? -0.833 : -0.567;
+    const blokSaat = Math.floor(jdSimdi * 24 / 6) * 6;
+    const anahtar = `donguV6|${seciliIl}|${tip}|${blokSaat}`;
+
+    function cisimFarkiJD(jd) {
+        const lst = yerelYildizZamaniDeg(jd, lng);
+        const eq = cisimEkvator(jd, tip);
+        const haDeg = ((lst - eq.raDeg + 540) % 360) - 180;
+        const haR = toRad(haDeg);
+        const sinAlt = Math.sin(latR) * Math.sin(eq.dec) + Math.cos(latR) * Math.cos(eq.dec) * Math.cos(haR);
+        const az = azimutDeg(latR, eq.dec, haR);
+        const olayTipi = az < 180 ? "dogus" : "batis";
+        const h0Deg = yukariGulesAktif ? yukariGulesUfukYuksekligiDeg(az, olayTipi) : baseH0Deg;
+        return sinAlt - Math.sin(toRad(h0Deg));
+    }
+
+    let olaylar = GECIS_ONBELLEK.get(anahtar);
+    if (!olaylar) {
+        const merkezJD = (blokSaat + 3) / 24;
+        const pencereGun = (tip === "jup") ? 2.25 : 1.5;
+        const basJD = merkezJD - pencereGun;
+        const bitJD = merkezJD + pencereGun;
+        const adimDk = (tip === "ay") ? 2 : (tip === "sirius" ? 3 : (tip === "jup" ? 4 : 5));
+        const adimJD = (adimDk / 60) / 24;
+        olaylar = [];
+
+        let prevJD = basJD;
+        let prevVal = cisimFarkiJD(prevJD);
+
+        for (let jd = prevJD + adimJD; jd <= bitJD; jd += adimJD) {
+            const curVal = cisimFarkiJD(jd);
+            if (prevVal <= 0 && curVal >= 0) {
+                let lo = prevJD, hi = jd, vLo = prevVal;
+                for (let k = 0; k < 16; k++) {
+                    const mid = (lo + hi) / 2;
+                    const vMid = cisimFarkiJD(mid);
+                    if (vLo <= 0 && vMid >= 0) hi = mid;
+                    else { lo = mid; vLo = vMid; }
+                }
+                olaylar.push({ jd: (lo + hi) / 2, tip: "dogus" });
+            } else if (prevVal >= 0 && curVal <= 0) {
+                let lo = prevJD, hi = jd, vLo = prevVal;
+                for (let k = 0; k < 16; k++) {
+                    const mid = (lo + hi) / 2;
+                    const vMid = cisimFarkiJD(mid);
+                    if (vLo >= 0 && vMid <= 0) hi = mid;
+                    else { lo = mid; vLo = vMid; }
+                }
+                olaylar.push({ jd: (lo + hi) / 2, tip: "batis" });
+            }
+            prevJD = jd;
+            prevVal = curVal;
+        }
+        olaylar.sort((a, b) => a.jd - b.jd);
+        if (GECIS_ONBELLEK.size > 3000) GECIS_ONBELLEK.clear();
+        GECIS_ONBELLEK.set(anahtar, olaylar);
+    }
+
+    const ufukUstu = cisimFarkiJD(jdSimdi) >= 0;
+    let sonDogus = null, sonBatis = null, sonrakiDogus = null, sonrakiBatis = null;
+
+    for (let i = 0; i < olaylar.length; i++) {
+        const o = olaylar[i];
+        if (o.jd <= jdSimdi) {
+            if (o.tip === "dogus") sonDogus = o;
+            else sonBatis = o;
+        } else {
+            if (o.tip === "dogus" && !sonrakiDogus) sonrakiDogus = o;
+            if (o.tip === "batis" && !sonrakiBatis) sonrakiBatis = o;
+            if (sonrakiDogus && sonrakiBatis) break;
+        }
+    }
+
+    const jdToSaat = (o) => (o ? mod24(simdiSaat + (o.jd - jdSimdi) * 24) : null);
+
+    let dogus = null, batis = null, oran = 0.5, kalanMetin = "Kalan: --:--";
+    if (ufukUstu) {
+        batis = jdToSaat(sonrakiBatis);
+        dogus = jdToSaat(sonDogus);
+        if (sonDogus && sonrakiBatis && sonrakiBatis.jd > sonDogus.jd) {
+            oran = Math.max(0, Math.min(1, (jdSimdi - sonDogus.jd) / (sonrakiBatis.jd - sonDogus.jd)));
+        }
+        if (sonrakiBatis) {
+            kalanMetin = `Batışa: ${kalanSureFormat(Math.max(0, (sonrakiBatis.jd - jdSimdi) * 24))}`;
+        }
+    } else {
+        dogus = jdToSaat(sonrakiDogus);
+        batis = jdToSaat(sonBatis);
+        if (sonBatis && sonrakiDogus && sonrakiDogus.jd > sonBatis.jd) {
+            oran = Math.max(0, Math.min(1, (jdSimdi - sonBatis.jd) / (sonrakiDogus.jd - sonBatis.jd)));
+        }
+        if (sonrakiDogus) {
+            kalanMetin = `Doğuşa: ${kalanSureFormat(Math.max(0, (sonrakiDogus.jd - jdSimdi) * 24))}`;
+        }
+    }
+
+    return { ufukUstu, dogus, batis, oran, kalanMetin };
+}
+
+function siriusGuncelle(hamSaat, lat, lng, jdSimdi) {
+    const dogusEl = document.getElementById("dogus-sirius");
+    const batisEl = document.getElementById("batis-sirius");
+    const noktaEl = document.getElementById("nokta-sirius");
+    const durumEl = document.getElementById("durum-sirius");
+    const kalanEl = document.getElementById("kalan-sirius");
+    if (!dogusEl || !batisEl || !noktaEl || !durumEl) return;
+
+    const ayarSaat = inceAyarDakikaAl("sirius") / 60;
+    const simdiSaat = mod24(hamSaat + ayarSaat);
+    const jdCisim = jdSimdi + ayarSaat / 24;
+    const dongu = cisimDonguMotoru("sirius", jdCisim, simdiSaat, lat, lng);
+
+    const dogus = dongu.dogus !== null ? mod24(dongu.dogus + ayarSaat) : null;
+    const batis = dongu.batis !== null ? mod24(dongu.batis + ayarSaat) : null;
+    const dogmusMu = dongu.ufukUstu;
+
+    dogusEl.textContent = `↑ ${saatFormat(dogus)}`;
+    batisEl.textContent = `↓ ${saatFormat(batis)}`;
+
+    const p = siriusYayNoktasi(dongu.oran, dogmusMu);
+    noktaEl.setAttribute("transform", `translate(${p.x.toFixed(2)}, ${p.y.toFixed(2)})`);
+    noktaEl.setAttribute("opacity", dogmusMu ? "1" : "0.92");
+    durumEl.textContent = dogmusMu ? "Şuan Doğmuş" : "Şuan Batmış";
+    durumEl.className = dogmusMu ? "durum-etiket durum-acik" : "durum-etiket durum-batti";
+    kalanRenginiGuncelle(kalanEl, dogmusMu);
+    if (kalanEl) kalanEl.textContent = dongu.kalanMetin;
+}
+
+function guncelle(nowPerf = performance.now()) {
+    const simdi = aktifTarihAl(nowPerf);
+    const y = simdi.getFullYear(), m = simdi.getMonth() + 1, g = simdi.getDate();
+    const hamSaat = simdi.getHours() + simdi.getMinutes() / 60 + simdi.getSeconds() / 3600 + simdi.getMilliseconds() / 3600000;
+    const { lat, lng } = aktifKoordinatAl();
+    const jdSimdi = yerelGeceYarisiJD(y, m, g) + hamSaat / 24.0;
+
+    ayEvreYoluGuncelle(jdSimdi);
+    venusEvreYoluGuncelle(jdSimdi);
+    siriusGuncelle(hamSaat, lat, lng, jdSimdi);
+
+    const telSaatEl = document.getElementById("telefon-saati");
+    if (telSaatEl) telSaatEl.textContent = telefonSaatFormat(simdi);
+    zamanBarGuncelle(simdi);
+
+    CISIMLER.forEach(c => {
+        const ayarSaat = inceAyarDakikaAl(c.id) / 60;
+        const simdiSaat = mod24(hamSaat + ayarSaat);
+        const jdCisim = jdSimdi + ayarSaat / 24;
+        const dongu = cisimDonguMotoru(c.id, jdCisim, simdiSaat, lat, lng);
+
+        const dogusEl = document.getElementById(`dogus-${c.id}`);
+        const batisEl = document.getElementById(`batis-${c.id}`);
+        const noktaEl = document.getElementById(`nokta-${c.id}`);
+        const durumEl = document.getElementById(`durum-${c.id}`);
+        const kalanEl = document.getElementById(`kalan-${c.id}`);
+
+        const dogus = dongu.dogus !== null ? mod24(dongu.dogus + ayarSaat) : null;
+        const batis = dongu.batis !== null ? mod24(dongu.batis + ayarSaat) : null;
+        const dogmusMu = dongu.ufukUstu;
+
+        dogusEl.textContent = `↑ ${saatFormat(dogus)}`;
+        batisEl.textContent = `↓ ${saatFormat(batis)}`;
+
+        const p = dogmusMu ? ustYayNoktasi(dongu.oran) : altYayNoktasi(dongu.oran);
+        noktaEl.setAttribute("transform", `translate(${p.x.toFixed(2)}, ${p.y.toFixed(2)})`);
+        noktaEl.setAttribute("opacity", dogmusMu ? "1" : "0.75");
+        durumEl.textContent = dogmusMu ? "Şuan Doğmuş" : "Şuan Batmış";
+        durumEl.className = dogmusMu ? "durum-etiket durum-acik" : "durum-etiket durum-batti";
+        kalanRenginiGuncelle(kalanEl, dogmusMu);
+        if (kalanEl) kalanEl.textContent = dongu.kalanMetin;
+    });
+}
+
+function ilListesiniOlustur(filtre = "") {
+    const listeEl = document.getElementById("il-liste");
+    if (!listeEl) return;
+    listeEl.innerHTML = "";
+    const aranan = filtre.trim().toLocaleLowerCase("tr");
+    Object.keys(ILLER_KOORDINAT).sort((a, b) => a.localeCompare(b, "tr")).forEach(il => {
+        if (aranan && !il.toLocaleLowerCase("tr").includes(aranan)) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "il-oge" + (il === seciliIl ? " aktif" : "");
+        btn.textContent = il;
+        btn.addEventListener("click", () => {
+            seciliIl = il;
+            GECIS_ONBELLEK.clear();
+            try { localStorage.setItem(KAYIT_ANAHTARI, il); } catch (e) {}
+            ilButonMetniniGuncelle();
+            guncelle(performance.now());
+            ilSeciciKapat();
+        });
+        listeEl.appendChild(btn);
+    });
+}
+
+function ilSeciciAc() {
+    const overlay = document.getElementById("il-secici-overlay");
+    const aramaInput = document.getElementById("il-arama-input");
+    if (aramaInput) aramaInput.value = "";
+    ilListesiniOlustur("");
+    if (overlay) overlay.classList.add("acik");
+}
+function ilSeciciKapat() { const overlay = document.getElementById("il-secici-overlay"); if (overlay) overlay.classList.remove("acik"); }
+
+document.getElementById("il-sec-buton").addEventListener("click", (e) => { e.stopPropagation(); ilSeciciAc(); });
+document.getElementById("il-kapat-btn").addEventListener("click", ilSeciciKapat);
+document.getElementById("il-secici-overlay").addEventListener("click", (e) => { if (e.target.id === "il-secici-overlay") ilSeciciKapat(); });
+document.getElementById("il-arama-input").addEventListener("input", (e) => ilListesiniOlustur(e.target.value));
+document.getElementById("zk-geri").addEventListener("click", () => yonTusunaBas(-1));
+document.getElementById("zk-ileri").addEventListener("click", () => yonTusunaBas(1));
+document.getElementById("zk-canli").addEventListener("click", canliyaDon);
+document.getElementById("zk-tarih-sec").addEventListener("click", tarihModalAc);
+document.getElementById("tarih-modal-kapat").addEventListener("click", tarihModalKapat);
+document.getElementById("tarih-modal-iptal").addEventListener("click", tarihModalKapat);
+document.getElementById("tarih-modal-overlay").addEventListener("click", (e) => { if (e.target.id === "tarih-modal-overlay") tarihModalKapat(); });
+document.getElementById("tarih-modal-onay").addEventListener("click", () => {
+    const val = document.getElementById("tarih-modal-input")?.value;
+    if (val) {
+        const secilen = new Date(val);
+        if (!isNaN(secilen.getTime())) {
+            simuleAktif = true; yonKademe = 0; kademeIndex = 0;
+            simuleZamanMs = secilen.getTime(); sonFrameMs = performance.now();
+            guncelle(sonFrameMs);
+        }
+    }
+    tarihModalKapat();
+});
+
+ilButonMetniniGuncelle();
+kartlariOlustur();
+guncelle(performance.now());
+
+function animasyonDongusu(nowPerf) { guncelle(nowPerf); requestAnimationFrame(animasyonDongusu); }
+requestAnimationFrame(animasyonDongusu);
+</script>
+</body>
+</html>
