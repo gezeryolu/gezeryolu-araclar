@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>gezeryolu ÇOKLU TAKVİM</title>
+<style>
+  :root {
+    --bg: #000000;
+    --card: #12161c;
+    --border: rgba(148, 163, 184, 0.28);
+    --text: #eef4ff;
+    --muted: #98b0cf;
+    --accent: #38bdf8;
+    --accent-2: #22c55e;
+
+    /* === İNCE AYAR FONKSİYON / DEĞİŞKENLERİ === */
+    --scale-y: 1.14;        /* Kartların dikey boyunu uzat/kısalt (0.90 - 1.35) */
+    --extend-bottom: 18px;  /* Üstü indirmeden TÜM takvim/kart/şeritleri aynı anda aşağı uzat/kısalt */
+    --card-pad-y: 12px;      /* Kart içi üst/alt dolgu */
+    --card-gap: 8px;         /* Kart içi başlık-seçici aralığı */
+    --bottom-space: 84px;    /* Alt gezinme/tuş çubuğu payı */
+    --auto-scale: 1;        /* Otomatik ekran sığdırma çarpanı (JS günceller) */
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  select, textarea, input {
+    -webkit-user-select: auto;
+    user-select: auto;
+    touch-action: manipulation;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    background-color: #000000;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: auto;
+  }
+  body {
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    padding-right: clamp(8px, 2.4vw, 14px);
+    padding-bottom: calc(var(--bottom-space) + env(safe-area-inset-bottom, 0px));
+    padding-left: clamp(8px, 2.4vw, 14px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    touch-action: none;
+  }
+  .app-shell {
+    width: 100%;
+    max-width: min(560px, 100%);
+    margin-top: 0;
+    transform-origin: top center;
+    transform: scale(var(--auto-scale));
+    will-change: transform;
+    display: flex;
+    flex-direction: column;
+    gap: calc((clamp(5px, 0.9vh, 9px) * var(--scale-y)) + (var(--extend-bottom) * 0.12));
+  }
+  .header {
+    text-align: center;
+    padding: 2px 4px 1px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: clamp(13px, 3.8vw, 17px);
+    letter-spacing: 0.3px;
+    font-weight: 800;
+    white-space: nowrap;
+    color: #38bdf8;
+    background: linear-gradient(90deg, #22c55e, #2dd4bf, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(5px, 1.5vw, 8px);
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: calc((clamp(6px, 1vh, 10px) * var(--scale-y)) + (var(--extend-bottom) * 0.06)) 6px;
+    background: #11151b;
+    color: #dbeafe;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 9px;
+    font-size: clamp(11px, 3.1vw, 13px);
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 0;
+    touch-action: manipulation;
+  }
+  .action-btn:active { transform: scale(0.97); }
+  .action-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .btn-refresh { color: #38bdf8; }
+  .btn-copy { color: #4ade80; border-color: rgba(34, 197, 94, 0.35); }
+  .btn-calib { color: #5eead4; border-color: rgba(45, 212, 191, 0.35); }
+
+  /* Kartları bitişik ama tümünü aynı anda uzatan grup */
+  .calendar-stack {
+    display: flex;
+    flex-direction: column;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    margin-bottom: 0;
+  }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    padding-top: calc(var(--card-pad-y) * var(--scale-y));
+    padding-right: clamp(9px, 2.5vw, 14px);
+    padding-bottom: calc((var(--card-pad-y) * var(--scale-y)) + (var(--extend-bottom) * 0.2));
+    padding-left: clamp(9px, 2.5vw, 14px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc((var(--card-gap) * var(--scale-y)) + (var(--extend-bottom) * 0.05));
+    margin-bottom: 0;
+    transition: box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .card:last-child {
+    border-bottom: 0;
+  }
+
+  #card-g { background: linear-gradient(90deg, #3d444e 0%, #353b44 55%, #2d323a 100%); }
+  #card-g.active { box-shadow: none; z-index: 1; }
+
+  #card-h { background: linear-gradient(90deg, #0d4429 0%, #0b3823 55%, #08291a 100%); }
+  #card-h.active { box-shadow: inset 3px 0 0 #22c55e, 0 0 12px rgba(34, 197, 94, 0.24); z-index: 1; }
+
+  #card-s { background: linear-gradient(90deg, #1b3652 0%, #162c44 55%, #112336 100%); }
+  #card-s.active { box-shadow: inset 3px 0 0 #5b89b5, 0 0 12px rgba(91, 137, 181, 0.26); z-index: 1; }
+
+  #card-r { background: linear-gradient(90deg, #371659 0%, #2d124a 55%, #210d38 100%); }
+  #card-r.active { box-shadow: none; z-index: 1; }
+
+  .weekday-top {
+    text-align: center;
+    font-size: clamp(12.5px, 3.5vw, 15px);
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: 0.2px;
+    line-height: 1.05;
+    margin-bottom: -1px;
+  }
+
+  .card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    font-size: clamp(10.5px, 3vw, 12.5px);
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+  }
+  #card-g .card-title span:first-child { color: #e2e8f0; flex-shrink: 0; }
+  #card-h .card-title span:first-child { color: #6ee7a8; flex-shrink: 0; }
+  #card-s .card-title span:first-child { color: #8cb3d9; flex-shrink: 0; }
+  #card-r .card-title span:first-child { color: #c8a2f5; flex-shrink: 0; }
+
+  .card-title span.tag {
+    color: var(--text);
+    font-size: clamp(10.5px, 3vw, 12.5px);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #card-g .card-title span.tag { color: #f1f5f9; }
+  #card-s .card-title span.tag { color: #a7c7e7; }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr) minmax(0, 1.05fr);
+    gap: 0;
+    background: rgba(7, 14, 26, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 9px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #card-g .row { background: rgba(28, 32, 38, 0.88); border-color: rgba(203, 213, 225, 0.32); }
+  #card-h .row { background: rgba(5, 26, 16, 0.84); border-color: rgba(110, 231, 168, 0.26); }
+  #card-s .row { background: rgba(11, 23, 36, 0.88); border-color: rgba(140, 179, 217, 0.30); }
+  #card-r .row { background: rgba(20, 8, 34, 0.85); border-color: rgba(200, 162, 245, 0.26); }
+
+  #card-g.active .row { border-color: rgba(203, 213, 225, 0.65); }
+  #card-h.active .row { border-color: rgba(34, 197, 94, 0.58); }
+  #card-s.active .row { border-color: rgba(140, 179, 217, 0.62); }
+  #card-r.active .row { border-color: rgba(168, 85, 247, 0.58); }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-width: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    background-size: 11px 11px;
+    color: var(--text);
+    border: 0;
+    border-radius: 0;
+    padding: calc((clamp(7px, 1.15vh, 11px) * var(--scale-y)) + (var(--extend-bottom) * 0.06)) 20px calc((clamp(7px, 1.15vh, 11px) * var(--scale-y)) + (var(--extend-bottom) * 0.06)) 8px;
+    font-size: clamp(12px, 3.3vw, 14px);
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+
+  #card-g select {
+    color: #f1f5f9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 6 8 10 12 6'/%3E%3C/svg%3E");
+  }
+  #card-h select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236ee7a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 6 8 10 12 6'/%3E%3C/svg%3E");
+  }
+  #card-s select {
+    color: #a7c7e7;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238cb3d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 6 8 10 12 6'/%3E%3C/svg%3E");
+  }
+  #card-r select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c8a2f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 6 8 10 12 6'/%3E%3C/svg%3E");
+  }
+
+  select:focus { background-color: rgba(255, 255, 255, 0.05); }
+  #card-g select:focus { box-shadow: inset 0 -2px 0 #cbd5e1; }
+  #card-h select:focus { box-shadow: inset 0 -2px 0 #22c55e; }
+  #card-s select:focus { box-shadow: inset 0 -2px 0 #5b89b5; }
+  #card-r select:focus { box-shadow: inset 0 -2px 0 #a855f7; }
+
+  .folk-badge {
+    margin-top: 0;
+    padding: calc((clamp(5px, 0.9vh, 9px) * var(--scale-y)) + (var(--extend-bottom) * 0.12)) 10px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: clamp(11px, 3.1vw, 12.5px);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    background: #121822;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    flex-shrink: 0;
+  }
+  .folk-badge.kasim {
+    color: #e2e8f0;
+    border-color: rgba(203, 213, 225, 0.38);
+    background: linear-gradient(90deg, #3d444e 0%, #353b44 55%, #2d323a 100%);
+  }
+  .folk-badge.hizir {
+    color: #6ee7a8;
+    border-color: rgba(74, 222, 128, 0.42);
+    background: linear-gradient(90deg, #0d4429 0%, #0d3d38 100%);
+  }
+
+  .cemre-list {
+    display: flex;
+    flex-direction: column;
+    gap: calc((clamp(2.5px, 0.45vh, 5px) * var(--scale-y)) + (var(--extend-bottom) * 0.06));
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+  .cemre-strip,
+  .cemre-strip.air,
+  .cemre-strip.water,
+  .cemre-strip.earth {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 8px;
+    padding: calc((clamp(3.5px, 0.65vh, 7px) * var(--scale-y)) + (var(--extend-bottom) * 0.09)) 9px;
+    border-radius: 7px;
+    font-size: clamp(10px, 2.85vw, 11.5px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #ffffff;
+    border: 1px solid rgba(125, 168, 209, 0.32);
+    background: linear-gradient(90deg, #162b42 0%, #111d2c 100%);
+    overflow: hidden;
+  }
+  .cemre-strip .c-left { font-weight: 700; color: #ffffff; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cemre-strip .c-mid { color: #ffffff; font-size: clamp(10px, 2.8vw, 11.5px); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cemre-strip .c-right { font-weight: 700; color: #ffffff; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: calc(18px + env(safe-area-inset-top, 0px));
+    transform: translateX(-50%) translateY(-10px);
+    background: #121d2b;
+    color: #e0f2fe;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 99;
+    white-space: nowrap;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="header">
+    <h1>gezeryolu ÇOKLU TAKVİM</h1>
+  </div>
+
+  <div class="calendar-stack">
+    <!-- MİLADİ -->
+    <div class="card" id="card-g">
+      <div class="weekday-top" id="weekdayInline">...</div>
+      <div class="card-title">
+        <span>Miladi Takvim</span>
+        <span class="tag" id="str-g"></span>
+      </div>
+      <div class="row">
+        <select id="g-day" onchange="onChange('g')"></select>
+        <select id="g-month" onchange="onChange('g')"></select>
+        <select id="g-year" onchange="onChange('g')"></select>
+      </div>
+    </div>
+
+    <!-- HİCRİ KAMERİ -->
+    <div class="card" id="card-h">
+      <div class="card-title">
+        <span>Hicri Kameri Takvim</span>
+        <span class="tag" id="str-h"></span>
+      </div>
+      <div class="row">
+        <select id="h-day" onchange="onChange('h')"></select>
+        <select id="h-month" onchange="onChange('h')"></select>
+        <select id="h-year" onchange="onChange('h')"></select>
+      </div>
+    </div>
+
+    <!-- HİCRİ ŞEMSİ -->
+    <div class="card" id="card-s">
+      <div class="card-title">
+        <span>Hicri Şemsi (Celali)</span>
+        <span class="tag" id="str-s"></span>
+      </div>
+      <div class="row">
+        <select id="s-day" onchange="onChange('s')"></select>
+        <select id="s-month" onchange="onChange('s')"></select>
+        <select id="s-year" onchange="onChange('s')"></select>
+      </div>
+    </div>
+
+    <!-- RUMİ -->
+    <div class="card" id="card-r">
+      <div class="card-title">
+        <span>Rumi Takvim</span>
+        <span class="tag" id="str-r"></span>
+      </div>
+      <div class="row">
+        <select id="r-day" onchange="onChange('r')"></select>
+        <select id="r-month" onchange="onChange('r')"></select>
+        <select id="r-year" onchange="onChange('r')"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="folk-badge kasim" id="folkCalendarLabel">Rûz-ı Kasım'ın ... günü</div>
+
+  <div class="cemre-list">
+    <div class="cemre-strip air" id="cemre-air">
+      <span class="c-left">Hava Cemresi</span>
+      <span class="c-mid" id="cemre-air-date">20 Şubat</span>
+      <span class="c-right" id="cemre-air-rem">...</span>
+    </div>
+    <div class="cemre-strip water" id="cemre-water">
+      <span class="c-left">Su Cemresi</span>
+      <span class="c-mid" id="cemre-water-date">27 Şubat</span>
+      <span class="c-right" id="cemre-water-rem">...</span>
+    </div>
+    <div class="cemre-strip earth" id="cemre-earth">
+      <span class="c-left">Toprak Cemresi</span>
+      <span class="c-mid" id="cemre-earth-date">6 Mart</span>
+      <span class="c-right" id="cemre-earth-rem">...</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn btn-calib" onclick="calibrateHijriNow()" title="Hicri Kameri Kalibrasyon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span>Kalibrasyon</span>
+    </button>
+    <button class="action-btn btn-copy" onclick="copyTable()" title="Tabloyu Kopyala">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span>Kopyala</span>
+    </button>
+    <button class="action-btn btn-refresh" onclick="goToday()" title="Bugüne Dön">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+        <polyline points="21 3 21 9 15 9"></polyline>
+      </svg>
+      <span>Bugün</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WEEKDAYS = ["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+const G_MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const H_MONTHS = ["Muharrem","Safer","Rebiülevvel","Rebiülahir","Cemaziyelevvel","Cemaziyelahir","Recep","Şaban","Ramazan","Şevval","Zilkade","Zilhicce"];
+const S_MONTHS = ["Hamel (Ferverdin)","Sevr (Ordibeheşt)","Cevza (Hordad)","Seretan (Tir)","Esed (Mordad)","Sünbüle (Şehriver)","Mizan (Mehr)","Akrep (Aban)","Kavs (Azer)","Cedi (Dey)","Delv (Behmen)","Hut (İsfend)"];
+const R_MONTHS = ["Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Teşrinievvel","Teşrinisani","Kanunuevvel","Kanunusani","Şubat"];
+
+const STORAGE_OFFSET_KEY   = "gezeryolu_hijri_auto_offset_v3";
+const STORAGE_SYNC_KEY     = "gezeryolu_hijri_last_sync_v3";
+const STORAGE_SYNC_DAY_KEY = "gezeryolu_hijri_last_sync_day_v3";
+const SYNC_INTERVAL_MS     = 24 * 60 * 60 * 1000;
+
+let currentJdn = 0;
+let activeSource = "g";
+let lastAutoDayKey = "";
+let isCalibrating = false;
+let autoFitEnabled = true;
+let fitRafId = 0;
+let lastAppliedScale = "";
+
+function setCalendarScale(opts = {}) {
+  const root = document.documentElement.style;
+  if (typeof opts.scaleY === "number") root.setProperty("--scale-y", String(opts.scaleY));
+  if (typeof opts.extendBottom === "number") root.setProperty("--extend-bottom", `${opts.extendBottom}px`);
+  if (typeof opts.padY === "number") root.setProperty("--card-pad-y", `${opts.padY}px`);
+  if (typeof opts.gap === "number") root.setProperty("--card-gap", `${opts.gap}px`);
+  if (typeof opts.bottomSpace === "number") root.setProperty("--bottom-space", `${opts.bottomSpace}px`);
+  if (typeof opts.autoFit === "boolean") autoFitEnabled = opts.autoFit;
+  scheduleFitToViewport();
+}
+
+function fitToViewport() {
+  const root = document.documentElement.style;
+  const shell = document.querySelector(".app-shell");
+  if (!shell) return;
+
+  if (!autoFitEnabled) {
+    if (lastAppliedScale !== "1") {
+      lastAppliedScale = "1";
+      root.setProperty("--auto-scale", "1");
+    }
+    return;
+  }
+
+  const prevTransform = shell.style.transform;
+  shell.style.transform = "scale(1)";
+  const contentHeight = shell.scrollHeight;
+  shell.style.transform = prevTransform;
+  if (!contentHeight) return;
+
+  const vpHeight = (window.visualViewport && window.visualViewport.height) || window.innerHeight || document.documentElement.clientHeight;
+  const cs = getComputedStyle(document.body);
+  const padTop = parseFloat(cs.paddingTop) || 0;
+  const padBottom = parseFloat(cs.paddingBottom) || 0;
+  const available = Math.max(220, vpHeight - padTop - padBottom - 4);
+
+  let scale = available / contentHeight;
+  scale = Math.max(0.68, Math.min(1.18, scale));
+  if (contentHeight <= available) scale = Math.min(1, scale);
+
+  const nextScale = scale.toFixed(3);
+  if (nextScale !== lastAppliedScale) {
+    lastAppliedScale = nextScale;
+    root.setProperty("--auto-scale", nextScale);
+  }
+}
+
+function scheduleFitToViewport() {
+  if (fitRafId) cancelAnimationFrame(fitRafId);
+  fitRafId = requestAnimationFrame(() => {
+    fitRafId = 0;
+    fitToViewport();
+  });
+}
+
+function mod(a, b) { return a - b * Math.floor(a / b); }
+
+function getHijriOffset() {
+  try {
+    const raw = localStorage.getItem(STORAGE_OFFSET_KEY);
+    if (raw === null) return 0;
+    const v = parseInt(raw, 10);
+    return Number.isFinite(v) ? Math.max(-5, Math.min(5, v)) : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function getTodayKey(now = new Date()) {
+  return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+}
+
+function getTodayJdn(now = new Date()) {
+  return gToJdn(now.getFullYear(), now.getMonth() + 1, now.getDate());
+}
+
+// 1. MİLADİ <-> JDN
+function isGregorianLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+function gDaysInMonth(y, m) { return [31, isGregorianLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
+function gToJdn(y, m, d) {
+  let a = Math.floor((14 - m) / 12), y1 = y + 4800 - a, m1 = m + 12 * a - 3;
+  return d + Math.floor((153 * m1 + 2) / 5) + 365 * y1 + Math.floor(y1 / 4) - Math.floor(y1 / 100) + Math.floor(y1 / 400) - 32045;
+}
+function jdnToG(jdn) {
+  let a = jdn + 32044, b = Math.floor((4 * a + 3) / 146097), c = a - Math.floor((146097 * b) / 4);
+  let d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor((1461 * d) / 4), m = Math.floor((5 * e + 2) / 153);
+  return { y: 100 * b + d - 4800 + Math.floor(m / 10), m: m + 3 - 12 * Math.floor(m / 10), d: e - Math.floor((153 * m + 2) / 5) + 1 };
+}
+
+// 2. HİCRİ KAMERİ <-> JDN (yalnızca bu takvim kalibre edilir)
+function isHijriLeap(y) { return ((11 * y + 14) % 30) < 11; }
+function hDaysInMonth(y, m) { return m === 12 ? (isHijriLeap(y) ? 30 : 29) : ((m % 2 === 1) ? 30 : 29); }
+function hToJdnRaw(y, m, d) {
+  return d + Math.ceil(29.5 * (m - 1)) + (y - 1) * 354 + Math.floor((3 + 11 * y) / 30) + 1948440 - 1;
+}
+function jdnToHRaw(jdn) {
+  let l = jdn - 1948440 + 10632, n = Math.floor((l - 1) / 10631);
+  l = l - 10631 * n + 354;
+  let j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+  l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+  return { y: 30 * n + j - 30, m: Math.floor((24 * l) / 709), d: l - Math.floor((709 * Math.floor((24 * l) / 709)) / 24) };
+}
+function hToJdn(y, m, d) { return hToJdnRaw(y, m, d) - getHijriOffset(); }
+function jdnToH(jdn) { return jdnToHRaw(jdn + getHijriOffset()); }
+
+// 3. HİCRİ ŞEMSİ <-> JDN
+function isShamsiLeap(y) {
+  let r = mod(y + 2346, 2820); if (r === 0) r = 2820;
+  return mod((r + 38) * 682, 2816) < 682;
+}
+function sDaysInMonth(y, m) { return m <= 6 ? 31 : (m <= 11 ? 30 : (isShamsiLeap(y) ? 30 : 29)); }
+function sToJdnRaw(y, m, d) {
+  let epbase = y - (y >= 0 ? 474 : 473), epyear = 474 + mod(epbase, 2820);
+  return d + (m <= 7 ? (m - 1) * 31 : (m - 1) * 30 + 6) + Math.floor((epyear * 682 - 110) / 2816) + (epyear - 1) * 365 + Math.floor(epbase / 2820) * 1029983 + (1948320 - 1);
+}
+function jdnToSRaw(jdn) {
+  let depoch = jdn - sToJdnRaw(475, 1, 1), cycle = Math.floor(depoch / 1029983), cyear = mod(depoch, 1029983);
+  let ycycle = cyear === 1029982 ? 2820 : Math.floor(((2134 * Math.floor(cyear / 366)) + (2816 * mod(cyear, 366)) + 2815) / 1028522) + Math.floor(cyear / 366) + 1;
+  let y = ycycle + (2820 * cycle) + 474; if (y <= 0) y--;
+  let yday = (jdn - sToJdnRaw(y, 1, 1)) + 1;
+  let m = (yday <= 186) ? Math.ceil(yday / 31) : Math.ceil((yday - 6) / 30);
+  return { y, m, d: (jdn - sToJdnRaw(y, m, 1)) + 1 };
+}
+function sToJdn(y, m, d) { return sToJdnRaw(y, m, d) + 1; }
+function jdnToS(jdn) { return jdnToSRaw(jdn - 1); }
+
+// 4. RUMİ <-> JDN
+function isJulianLeap(jYear) { return jYear % 4 === 0; }
+function rDaysInMonth(rYear, rMonth) {
+  if (rMonth === 12) return isJulianLeap(rYear + 585) ? 29 : 28;
+  return [31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 28][rMonth - 1];
+}
+function julianToJdn(y, m, d) {
+  let a = Math.floor((14 - m) / 12), y1 = y + 4800 - a, m1 = m + 12 * a - 3;
+  return d + Math.floor((153 * m1 + 2) / 5) + 365 * y1 + Math.floor(y1 / 4) - 32083;
+}
+function jdnToJulian(jdn) {
+  let c = jdn + 32082, d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor((1461 * d) / 4), m = Math.floor((5 * e + 2) / 153);
+  return { y: d - 4800 + Math.floor(m / 10), m: m + 3 - 12 * Math.floor(m / 10), d: e - Math.floor((153 * m + 2) / 5) + 1 };
+}
+function rToJdn(rY, rM, rD) {
+  return julianToJdn(rM <= 10 ? rY + 584 : rY + 585, rM <= 10 ? rM + 2 : rM - 10, rD);
+}
+function jdnToR(jdn) {
+  let j = jdnToJulian(jdn);
+  return { y: j.m >= 3 ? j.y - 584 : j.y - 585, m: j.m >= 3 ? j.m - 2 : j.m + 10, d: j.d };
+}
+
+// 5. HALK TAKVİMİ
+function getFolkCalendarInfo(jdn) {
+  const g = jdnToG(jdn);
+  const md = g.m * 100 + g.d;
+
+  if (md >= 506 && md <= 1107) {
+    const hizirStartYear = (g.m >= 5) ? g.y : g.y - 1;
+    const hizirStartJdn = gToJdn(hizirStartYear, 5, 6);
+    const dayNum = jdn - hizirStartJdn + 1;
+    return { period: "hizir", text: `Rûz-ı Hızır (Hızır)'ın ${dayNum}. günü` };
+  }
+
+  const kasimStartYear = (md >= 1108) ? g.y : g.y - 1;
+  const kasimStartJdn = gToJdn(kasimStartYear, 11, 8);
+  const dayNum = jdn - kasimStartJdn + 1;
+  return { period: "kasim", text: `Rûz-ı Kasım'ın ${dayNum}. günü` };
+}
+
+// 6. CEMRELER
+function getCemreInfo(jdn) {
+  const g = jdnToG(jdn);
+  const defs = [
+    { id: "air",   name: "Hava Cemresi",   m: 2, d: 20, label: "20 Şubat" },
+    { id: "water", name: "Su Cemresi",     m: 2, d: 27, label: "27 Şubat" },
+    { id: "earth", name: "Toprak Cemresi", m: 3, d: 6,  label: "6 Mart" }
+  ];
+
+  return defs.map(def => {
+    let targetYear = g.y;
+    let targetJdn = gToJdn(targetYear, def.m, def.d);
+    if (targetJdn < jdn) {
+      targetYear += 1;
+      targetJdn = gToJdn(targetYear, def.m, def.d);
+    }
+    const diff = targetJdn - jdn;
+    const remText = diff === 0 ? "Bugün" : `${diff} gün kaldı`;
+    return { ...def, year: targetYear, diff, remText };
+  });
+}
+
+// ARAYÜZ
+function fillSelect(id, start, end, selected, labels) {
+  const el = document.getElementById(id);
+  const count = end - start + 1;
+  if (el.options.length !== count || el.dataset.start != start) {
+    el.innerHTML = "";
+    el.dataset.start = start;
+    for (let i = start; i <= end; i++) {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = labels ? labels[i - start] : i;
+      el.appendChild(opt);
+    }
+  }
+  el.value = String(selected);
+}
+
+function updateAllFromJdn(jdn, source) {
+  currentJdn = jdn;
+  activeSource = source || "g";
+  const g = jdnToG(jdn), h = jdnToH(jdn), s = jdnToS(jdn), r = jdnToR(jdn);
+  const weekday = WEEKDAYS[mod(jdn, 7)];
+
+  document.getElementById("weekdayInline").textContent = weekday;
+
+  fillSelect("g-year", 1900, 2100, g.y);
+  fillSelect("g-month", 1, 12, g.m, G_MONTHS);
+  fillSelect("g-day", 1, gDaysInMonth(g.y, g.m), g.d);
+  document.getElementById("str-g").textContent = `${g.d} ${G_MONTHS[g.m - 1]} ${g.y}`;
+
+  fillSelect("h-year", 1317, 1525, h.y);
+  fillSelect("h-month", 1, 12, h.m, H_MONTHS);
+  fillSelect("h-day", 1, hDaysInMonth(h.y, h.m), h.d);
+  document.getElementById("str-h").textContent = `${h.d} ${H_MONTHS[h.m - 1]} ${h.y}`;
+
+  fillSelect("s-year", 1278, 1480, s.y);
+  fillSelect("s-month", 1, 12, s.m, S_MONTHS);
+  fillSelect("s-day", 1, sDaysInMonth(s.y, s.m), s.d);
+  document.getElementById("str-s").textContent = `${s.d} ${S_MONTHS[s.m - 1]} ${s.y}`;
+
+  fillSelect("r-year", 1315, 1520, r.y);
+  fillSelect("r-month", 1, 12, r.m, R_MONTHS);
+  fillSelect("r-day", 1, rDaysInMonth(r.y, r.m), r.d);
+  document.getElementById("str-r").textContent = `${r.d} ${R_MONTHS[r.m - 1]} ${r.y}`;
+
+  const folk = getFolkCalendarInfo(jdn);
+  const folkEl = document.getElementById("folkCalendarLabel");
+  folkEl.textContent = folk.text;
+  folkEl.className = `folk-badge ${folk.period}`;
+
+  const cemres = getCemreInfo(jdn);
+  cemres.forEach(c => {
+    document.getElementById(`cemre-${c.id}-date`).textContent = `${c.label} ${c.year}`;
+    document.getElementById(`cemre-${c.id}-rem`).textContent = c.remText;
+  });
+
+  ["g","h","s","r"].forEach(k => document.getElementById("card-" + k).classList.toggle("active", k === activeSource));
+  scheduleFitToViewport();
+}
+
+function onChange(src) {
+  let y = parseInt(document.getElementById(src + "-year").value, 10);
+  let m = parseInt(document.getElementById(src + "-month").value, 10);
+  let d = parseInt(document.getElementById(src + "-day").value, 10);
+
+  let maxD = 31;
+  if (src === "g") maxD = gDaysInMonth(y, m);
+  if (src === "h") maxD = hDaysInMonth(y, m);
+  if (src === "s") maxD = sDaysInMonth(y, m);
+  if (src === "r") maxD = rDaysInMonth(y, m);
+  if (d > maxD) d = maxD;
+
+  let jdn = 0;
+  if (src === "g") jdn = gToJdn(y, m, d);
+  if (src === "h") jdn = hToJdn(y, m, d);
+  if (src === "s") jdn = sToJdn(y, m, d);
+  if (src === "r") jdn = rToJdn(y, m, d);
+
+  updateAllFromJdn(jdn, src);
+}
+
+function goToday(silent) {
+  const now = new Date();
+  lastAutoDayKey = getTodayKey(now);
+  updateAllFromJdn(getTodayJdn(now), "g");
+  if (!silent) showToast("Bugüne dönüldü");
+}
+
+function checkAutoDayRollover() {
+  const now = new Date();
+  const key = getTodayKey(now);
+  if (key !== lastAutoDayKey) {
+    lastAutoDayKey = key;
+    updateAllFromJdn(getTodayJdn(now), "g");
+    runHijriCalibration(false);
+  }
+}
+
+// YALNIZCA HİCRİ KAMERİ OTOMATİK KALİBRASYON
+async function runHijriCalibration(force) {
+  if (isCalibrating) return;
+  let timer = null;
+  try {
+    const now = new Date();
+    const todayKey = getTodayKey(now);
+    let lastSync = 0;
+    let lastSyncDay = "";
+    try {
+      lastSync = parseInt(localStorage.getItem(STORAGE_SYNC_KEY) || "0", 10) || 0;
+      lastSyncDay = localStorage.getItem(STORAGE_SYNC_DAY_KEY) || "";
+    } catch (e) {}
+    const nowMs = Date.now();
+
+    if (!force && lastSyncDay === todayKey && (nowMs - lastSync < SYNC_INTERVAL_MS)) {
+      return;
+    }
+
+    isCalibrating = true;
+    if (force) showToast("Hicri Kameri kalibre ediliyor...");
+
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = now.getFullYear();
+
+    const ctrl = new AbortController();
+    timer = setTimeout(() => ctrl.abort(), 5000);
+    const res = await fetch(`https://api.aladhan.com/v1/gToH/${dd}-${mm}-${yyyy}`, { signal: ctrl.signal });
+    if (!res.ok) throw new Error("HTTP");
+
+    const json = await res.json();
+    const hApi = json && json.data && json.data.hijri;
+    if (!hApi) throw new Error("DATA");
+
+    const apiYear = parseInt(hApi.year, 10);
+    const apiMonth = parseInt(hApi.month && hApi.month.number, 10);
+    const apiDay = parseInt(hApi.day, 10);
+    if (!Number.isFinite(apiYear) || !Number.isFinite(apiMonth) || !Number.isFinite(apiDay)) {
+      throw new Error("PARSE");
+    }
+
+    const todayJdn = getTodayJdn(now);
+    const rawHijriJdn = hToJdnRaw(apiYear, apiMonth, apiDay);
+    const diff = Math.max(-5, Math.min(5, rawHijriJdn - todayJdn));
+
+    try {
+      localStorage.setItem(STORAGE_OFFSET_KEY, String(diff));
+      localStorage.setItem(STORAGE_SYNC_KEY, String(nowMs));
+      localStorage.setItem(STORAGE_SYNC_DAY_KEY, todayKey);
+    } catch (e) {}
+
+    updateAllFromJdn(currentJdn || todayJdn, activeSource);
+    if (force) {
+      const hNow = jdnToH(todayJdn);
+      showToast(`gezeryolu ile kalibre edildi: ${hNow.d} ${H_MONTHS[hNow.m - 1]} ${hNow.y}`);
+    }
+  } catch (e) {
+    if (force) showToast("İnternet yok, yerel Hicri Kameri korundu");
+  } finally {
+    if (timer) clearTimeout(timer);
+    isCalibrating = false;
+  }
+}
+
+function calibrateHijriNow() {
+  runHijriCalibration(true);
+}
+
+function getSummaryText() {
+  const jdn = currentJdn || getTodayJdn();
+  const weekday = WEEKDAYS[mod(jdn, 7)];
+  const folkText = document.getElementById("folkCalendarLabel").textContent;
+  const cemres = getCemreInfo(jdn);
+  const cemreLines = cemres.map(c => `• ${c.name}: ${c.label} ${c.year} (${c.remText})`).join("\n");
+  return `gezeryolu ÇOKLU TAKVİM (${weekday})\n` +
+         `• Miladi: ${document.getElementById("str-g").textContent}\n` +
+         `• Hicri Kameri: ${document.getElementById("str-h").textContent}\n` +
+         `• Hicri Şemsi: ${document.getElementById("str-s").textContent}\n` +
+         `• Rumi: ${document.getElementById("str-r").textContent}\n` +
+         `• Halk Takvimi: ${folkText}\n` +
+         cemreLines;
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand("copy"); showToast("Tablo kopyalandı"); }
+  catch (e) { showToast("Kopyalama başarısız"); }
+  document.body.removeChild(ta);
+}
+
+function copyTable() {
+  const text = getSummaryText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast("Tablo kopyalandı")).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+goToday(true);
+runHijriCalibration(false);
+scheduleFitToViewport();
+window.addEventListener("resize", scheduleFitToViewport);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", scheduleFitToViewport);
+}
+if (typeof ResizeObserver !== "undefined") {
+  const ro = new ResizeObserver(() => scheduleFitToViewport());
+  ro.observe(document.querySelector(".app-shell"));
+}
+setInterval(checkAutoDayRollover, 30000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    checkAutoDayRollover();
+    runHijriCalibration(false);
+    scheduleFitToViewport();
+  }
+});
+</script>
+</body>
+</html>

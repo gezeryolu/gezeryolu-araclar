@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>gezeryolu</title>
+<style>
+  :root {
+    --bg: #0c1118;
+    --panel: #141d29;
+    --panel-2: #1c2838;
+    --text: #eef3f9;
+    --muted: #8fa1b8;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --start: #22c55e;
+    --end: #ef4444;
+    --border: rgba(255,255,255,0.09);
+  }
+  body.light {
+    --bg: #eef2f7;
+    --panel: #ffffff;
+    --panel-2: #e4ebf3;
+    --text: #131c28;
+    --muted: #5a6a7e;
+    --accent: #0284c7;
+    --gold: #d97706;
+    --start: #16a34a;
+    --end: #dc2626;
+    --border: rgba(15,23,42,0.12);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .app {
+    height: 100dvh;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 10px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    touch-action: none;
+  }
+  .brand-banner {
+    width: 100%;
+    text-align: center;
+    font-size: 1.08rem;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    padding: 6px 12px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(120deg, rgba(14, 165, 233, 0.24), rgba(34, 197, 94, 0.24), rgba(255, 255, 255, 0.22), rgba(56, 189, 248, 0.24));
+    background-size: 300% 300%;
+    animation: bannerFlow 12s ease-in-out infinite alternate;
+    flex-shrink: 0;
+  }
+  .brand-banner span {
+    background: linear-gradient(120deg, #38bdf8, #4ade80, #ffffff, #2dd4bf, #0ea5e9);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: bannerFlow 12s ease-in-out infinite alternate;
+  }
+  body.light .brand-banner {
+    border-color: rgba(2, 132, 199, 0.26);
+    background: linear-gradient(120deg, rgba(2, 132, 199, 0.16), rgba(22, 163, 74, 0.16), rgba(255, 255, 255, 0.72), rgba(13, 148, 136, 0.16));
+    background-size: 300% 300%;
+  }
+  body.light .brand-banner span {
+    background: linear-gradient(120deg, #0284c7, #15803d, #ffffff, #0d9488, #0369a1);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @keyframes bannerFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 7px 11px;
+    flex-shrink: 0;
+  }
+  .title { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.2px; }
+  .pill {
+    font-size: 0.73rem;
+    color: var(--muted);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-weight: 700;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 14px;
+    flex-shrink: 0;
+    touch-action: none;
+  }
+  .pointer {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 7;
+    width: 44px;
+    height: 38px;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 10px rgba(251, 146, 60, 0.55));
+    transform-origin: 50% 0%;
+  }
+  .pointer.pulse {
+    animation: ptrBounce 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes ptrBounce {
+    0%   { transform: translateX(-50%) scale(1); }
+    45%  { transform: translateX(-50%) scale(1.18, 1.24); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+  .wheel-box {
+    width: min(95vw, 56dvh, 420px);
+    aspect-ratio: 1 / 1;
+    position: relative;
+    touch-action: none;
+  }
+  svg#wheel {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 50%;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    touch-action: none;
+  }
+  svg#wheel.dragging { transition: none; }
+  .slice-txt {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--text);
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+  .slice-ico {
+    font-size: 20px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+  .hub {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 33%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 2.5px solid var(--accent);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.38);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .hub-ico { font-size: 1.6rem; line-height: 1; }
+  .hub-year { font-size: 1.08rem; font-weight: 900; margin-top: 2px; color: var(--accent); }
+  .hub-name { font-size: 0.8rem; font-weight: 800; line-height: 1.1; }
+  .hub-sub { font-size: 0.63rem; color: var(--muted); margin-top: 2px; }
+
+  .dock {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px 66px;
+    gap: 6px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    border-radius: 10px;
+    height: 38px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+    font-size: 0.78rem;
+  }
+  input[type="number"] {
+    width: 100%;
+    height: 38px;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.98rem;
+    font-weight: 800;
+    outline: none;
+    touch-action: manipulation;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.73rem;
+    color: var(--muted);
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .meta strong { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="app" id="appRoot">
+  <div class="brand-banner"><span>gezeryolu TARİH İZLERİ</span></div>
+
+  <div class="top">
+    <span class="title">12 Hayvanlı Takvim</span>
+    <span class="pill" id="cyclePill">Döngü • 0–3000</span>
+    <button class="icon-btn" id="themeBtn" type="button">Tema</button>
+  </div>
+
+  <div class="stage">
+    <svg class="pointer" id="pointer" viewBox="0 0 64 56" aria-hidden="true">
+      <defs>
+        <linearGradient id="ptrGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="55%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#ef4444"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 4 C12 2 14 1 16 1 L48 1 C50 1 52 2 52 4 L52 16 C52 18 50.8 20 49.2 21.6 L35.2 49.2 C33.6 52.2 30.4 52.2 28.8 49.2 L14.8 21.6 C13.2 20 12 18 12 16 Z"
+            fill="url(#ptrGrad)" stroke="#fff7ed" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="32" cy="14" r="5" fill="#ffffff" opacity="0.9"/>
+    </svg>
+    <div class="wheel-box" id="wheelBox">
+      <svg id="wheel" viewBox="-164 -164 328 328" aria-label="12 Hayvanlı Çark"></svg>
+      <div class="hub">
+        <div class="hub-ico" id="hubIco">🐎</div>
+        <div class="hub-year" id="hubYear">2026</div>
+        <div class="hub-name" id="hubName">At Yılı</div>
+        <div class="hub-sub" id="hubSub">7/12 • Yılkı</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="bar">
+      <button class="btn" id="prevBtn" type="button">−</button>
+      <input type="number" id="yearInput" min="0" max="3000" step="1">
+      <button class="btn" id="nextBtn" type="button">+</button>
+      <button class="btn primary" id="nowBtn" type="button">Şimdi</button>
+    </div>
+    <div class="meta">
+      <span>Önceki: <strong id="prevSame">2014</strong></span>
+      <span>Sonraki: <strong id="nextSame">2038</strong></span>
+      <span>Sıradaki: <strong id="nextAnimal">Koyun</strong></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ANIMALS = [
+    { name: "Fare",   sub: "Sıçan",    icon: "🐀" },
+    { name: "Öküz",    sub: "Sığır",    icon: "🐂" },
+    { name: "Pars",    sub: "Bars",     icon: "🐆" },
+    { name: "Tavşan",  sub: "Tavışgan", icon: "🐇" },
+    { name: "Ejderha", sub: "Lü",       icon: "🐉" },
+    { name: "Yılan",   sub: "Yılan",    icon: "🐍" },
+    { name: "At",      sub: "Yılkı",    icon: "🐎" },
+    { name: "Koyun",   sub: "Koyun",      icon: "🐏" },
+    { name: "Maymun",  sub: "Biçin",    icon: "🐒" },
+    { name: "Tavuk",   sub: "Taguk",      icon: "🐓" },
+    { name: "Köpek",   sub: "İt",       icon: "🐕" },
+    { name: "Domuz",   sub: "Tonguz",   icon: "🐗" }
+  ];
+
+  var STORAGE_YEAR_KEY = "trk12_selected_year";
+  var STORAGE_LAST_REAL_YEAR = "trk12_last_real_year";
+  var STORAGE_THEME_KEY = "trk12_theme";
+
+  var svg = document.getElementById("wheel");
+  var pointer = document.getElementById("pointer");
+  var wheelBox = document.getElementById("wheelBox");
+  var appRoot = document.getElementById("appRoot");
+  var yearInput = document.getElementById("yearInput");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var nowBtn = document.getElementById("nowBtn");
+  var themeBtn = document.getElementById("themeBtn");
+
+  var hubIco = document.getElementById("hubIco");
+  var hubYear = document.getElementById("hubYear");
+  var hubName = document.getElementById("hubName");
+  var hubSub = document.getElementById("hubSub");
+  var cyclePill = document.getElementById("cyclePill");
+  var prevSame = document.getElementById("prevSame");
+  var nextSame = document.getElementById("nextSame");
+  var nextAnimal = document.getElementById("nextAnimal");
+
+  var NS = "http://www.w3.org/2000/svg";
+
+  function readSavedYear() {
+    try {
+      var raw = localStorage.getItem(STORAGE_YEAR_KEY);
+      if (raw !== null) {
+        var parsed = parseInt(raw, 10);
+        if (!isNaN(parsed) && parsed >= 0 && parsed <= 3000) return parsed;
+      }
+    } catch (_) {}
+    return new Date().getFullYear();
+  }
+
+  function saveYear(y) {
+    try {
+      localStorage.setItem(STORAGE_YEAR_KEY, String(y));
+    } catch (_) {}
+  }
+
+  var currentYear = readSavedYear();
+  var visualAngle = 0;
+
+  function mod12(n) { return ((n % 12) + 12) % 12; }
+  function animalIdx(y) { return mod12(y - 2020); }
+
+  function polar(r, deg) {
+    var rad = (deg - 90) * Math.PI / 180;
+    return [r * Math.cos(rad), r * Math.sin(rad)];
+  }
+
+  function pulsePointer() {
+    pointer.classList.remove("pulse");
+    void pointer.offsetWidth;
+    pointer.classList.add("pulse");
+  }
+
+  function addMarker(idx, type) {
+    var mid = idx * 30;
+    var p = polar(147, mid);
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", "translate(" + p[0] + " " + p[1] + ") rotate(" + mid + ")");
+    g.style.pointerEvents = "none";
+
+    var bg = document.createElementNS(NS, "circle");
+    bg.setAttribute("r", "7.5");
+    bg.setAttribute("fill", type === "start" ? "var(--start)" : "var(--end)");
+    bg.setAttribute("stroke", "var(--panel)");
+    bg.setAttribute("stroke-width", "1.4");
+    g.appendChild(bg);
+
+    if (type === "start") {
+      var play = document.createElementNS(NS, "polygon");
+      play.setAttribute("points", "-2.2,-3.6 3.8,0 -2.2,3.6");
+      play.setAttribute("fill", "#ffffff");
+      g.appendChild(play);
+    } else {
+      var stop = document.createElementNS(NS, "rect");
+      stop.setAttribute("x", "-3");
+      stop.setAttribute("y", "-3");
+      stop.setAttribute("width", "6");
+      stop.setAttribute("height", "6");
+      stop.setAttribute("rx", "1");
+      stop.setAttribute("fill", "#ffffff");
+      g.appendChild(stop);
+    }
+
+    svg.appendChild(g);
+  }
+
+  function buildWheel() {
+    var step = 30;
+    for (var i = 0; i < 12; i++) {
+      var a0 = i * step - 15;
+      var a1 = i * step + 15;
+      var p0 = polar(154, a0);
+      var p1 = polar(154, a1);
+      var p2 = polar(60, a1);
+      var p3 = polar(60, a0);
+
+      var d = [
+        "M", p0[0], p0[1],
+        "A 154 154 0 0 1", p1[0], p1[1],
+        "L", p2[0], p2[1],
+        "A 60 60 0 0 0", p3[0], p3[1],
+        "Z"
+      ].join(" ");
+
+      var path = document.createElementNS(NS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", i % 2 === 0 ? "rgba(56,189,248,0.15)" : "rgba(148,163,184,0.11)");
+      path.setAttribute("stroke", "rgba(255,255,255,0.18)");
+      path.setAttribute("stroke-width", "1");
+      path.dataset.slice = i;
+      svg.appendChild(path);
+
+      var mid = i * step;
+      var pIco = polar(124, mid);
+      var ico = document.createElementNS(NS, "text");
+      ico.setAttribute("x", pIco[0]);
+      ico.setAttribute("y", pIco[1]);
+      ico.setAttribute("class", "slice-ico");
+      ico.setAttribute("transform", "rotate(" + mid + " " + pIco[0] + " " + pIco[1] + ")");
+      ico.textContent = ANIMALS[i].icon;
+      svg.appendChild(ico);
+
+      var pTxt = polar(90, mid);
+      var txt = document.createElementNS(NS, "text");
+      txt.setAttribute("x", pTxt[0]);
+      txt.setAttribute("y", pTxt[1]);
+      txt.setAttribute("class", "slice-txt");
+      txt.setAttribute("transform", "rotate(" + mid + " " + pTxt[0] + " " + pTxt[1] + ")");
+      txt.textContent = ANIMALS[i].name;
+      svg.appendChild(txt);
+    }
+
+    addMarker(0, "start");
+    addMarker(11, "end");
+  }
+
+  function updateHubOnly(y) {
+    var idx = animalIdx(y);
+    var a = ANIMALS[idx];
+    hubIco.textContent = a.icon;
+    hubYear.textContent = y;
+    hubName.textContent = a.name + " Yılı";
+    hubSub.textContent = (idx + 1) + "/12 • " + a.sub;
+    var cStart = y - idx;
+    cyclePill.textContent = cStart + "–" + (cStart + 11);
+    prevSame.textContent = y - 12 >= 0 ? (y - 12) : "—";
+    nextSame.textContent = y + 12 <= 3000 ? (y + 12) : "—";
+    nextAnimal.textContent = ANIMALS[(idx + 1) % 12].name;
+  }
+
+  function setYear(y, keepAngle) {
+    if (isNaN(y)) y = readSavedYear();
+    y = Math.max(0, Math.min(3000, Math.floor(y)));
+    var delta = y - currentYear;
+    currentYear = y;
+    yearInput.value = y;
+    saveYear(y);
+
+    var idx = animalIdx(y);
+    var targetAngle = -idx * 30;
+
+    if (!keepAngle) {
+      var diff = ((targetAngle - visualAngle) % 360 + 360) % 360;
+      if (diff > 180) diff -= 360;
+      if (delta === 1) diff = -30;
+      else if (delta === -1) diff = 30;
+      visualAngle += diff;
+      pulsePointer();
+    } else {
+      visualAngle = targetAngle;
+    }
+    svg.style.transform = "rotate(" + visualAngle + "deg)";
+    updateHubOnly(y);
+  }
+
+  function syncIfRealYearChanged() {
+    var realYear = new Date().getFullYear();
+    var prevReal = null;
+    try {
+      var raw = localStorage.getItem(STORAGE_LAST_REAL_YEAR);
+      if (raw !== null) prevReal = parseInt(raw, 10);
+      localStorage.setItem(STORAGE_LAST_REAL_YEAR, String(realYear));
+    } catch (_) {}
+
+    if (prevReal !== null && !isNaN(prevReal) && realYear !== prevReal) {
+      setYear(realYear);
+    }
+  }
+
+  var dragging = false;
+  var movedDist = 0;
+  var startX = 0, startY = 0;
+  var startAngle = 0, startVisual = 0;
+  var lastAngle = 0;
+  var dragYearBase = 0;
+  var dragAngleTotal = 0;
+  var hitSlice = -1;
+
+  function pointerAngle(clientX, clientY) {
+    var rect = wheelBox.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    return Math.atan2(clientY - cy, clientX - cx) * 180 / Math.PI;
+  }
+
+  function shortestDelta(a, b) {
+    var d = a - b;
+    while (d > 180) d -= 360;
+    while (d < -180) d += 360;
+    return d;
+  }
+
+  wheelBox.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    dragging = true;
+    movedDist = 0;
+    dragAngleTotal = 0;
+    dragYearBase = currentYear;
+    startX = e.clientX;
+    startY = e.clientY;
+    lastAngle = pointerAngle(e.clientX, e.clientY);
+    startAngle = lastAngle;
+    startVisual = visualAngle;
+    var target = e.target && e.target.dataset ? e.target.dataset.slice : undefined;
+    hitSlice = target !== undefined ? parseInt(target, 10) : -1;
+    svg.classList.add("dragging");
+    try { wheelBox.setPointerCapture(e.pointerId); } catch (_) {}
+  }, { passive: false });
+
+  wheelBox.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    e.preventDefault();
+    e.stopPropagation();
+    movedDist = Math.hypot(e.clientX - startX, e.clientY - startY);
+    var nowAng = pointerAngle(e.clientX, e.clientY);
+    var dAng = shortestDelta(nowAng, lastAngle);
+    lastAngle = nowAng;
+
+    dragAngleTotal += dAng;
+    visualAngle = startVisual + shortestDelta(nowAng, startAngle);
+    svg.style.transform = "rotate(" + visualAngle + "deg)";
+
+    var yearShift = Math.round(dragAngleTotal / 30);
+    var previewYear = Math.max(0, Math.min(3000, dragYearBase + yearShift));
+    if (previewYear !== currentYear) {
+      currentYear = previewYear;
+      yearInput.value = currentYear;
+      saveYear(currentYear);
+      updateHubOnly(currentYear);
+      pulsePointer();
+    }
+  }, { passive: false });
+
+  function finishDrag(e) {
+    if (!dragging) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragging = false;
+    svg.classList.remove("dragging");
+    try { wheelBox.releasePointerCapture(e.pointerId); } catch (_) {}
+
+    if (movedDist < 10 && hitSlice >= 0) {
+      var curIdx = animalIdx(dragYearBase);
+      var diff = mod12(hitSlice - curIdx);
+      if (diff > 6) diff -= 12;
+      setYear(dragYearBase + diff);
+    } else {
+      var yearShift = Math.round(dragAngleTotal / 30);
+      var snappedYear = Math.max(0, Math.min(3000, dragYearBase + yearShift));
+      setYear(snappedYear);
+    }
+    hitSlice = -1;
+  }
+
+  wheelBox.addEventListener("pointerup", finishDrag, { passive: false });
+  wheelBox.addEventListener("pointercancel", finishDrag, { passive: false });
+
+  appRoot.addEventListener("touchmove", function (e) {
+    if (e.target.closest("input, textarea")) return;
+    e.preventDefault();
+  }, { passive: false });
+
+  prevBtn.onclick = function () { setYear(currentYear - 1); };
+  nextBtn.onclick = function () { setYear(currentYear + 1); };
+  nowBtn.onclick = function () {
+    var realYear = new Date().getFullYear();
+    try { localStorage.setItem(STORAGE_LAST_REAL_YEAR, String(realYear)); } catch (_) {}
+    setYear(realYear);
+  };
+  yearInput.addEventListener("input", function () {
+    var v = parseInt(yearInput.value, 10);
+    if (!isNaN(v) && v >= 0 && v <= 3000) setYear(v);
+  });
+
+  themeBtn.onclick = function () {
+    document.body.classList.toggle("light");
+    try { localStorage.setItem(STORAGE_THEME_KEY, document.body.classList.contains("light") ? "light" : "dark"); } catch (_) {}
+  };
+  try {
+    if (localStorage.getItem(STORAGE_THEME_KEY) === "light") document.body.classList.add("light");
+  } catch (_) {}
+
+  buildWheel();
+  setYear(currentYear, true);
+  syncIfRealYearChanged();
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) syncIfRealYearChanged();
+  });
+  setInterval(syncIfRealYearChanged, 60000);
+})();
+</script>
+</body>
+</html>
