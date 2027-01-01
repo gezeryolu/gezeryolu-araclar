@@ -18,6 +18,13 @@ html, body {
     background: #0b132b;
     color: #f1f5f9;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+}
+
+body {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .panel-baslik {
@@ -26,25 +33,11 @@ html, body {
     border-radius: 12px;
     background: #121c36;
     border: 1px solid rgba(125, 211, 252, 0.35);
-    background-image: linear-gradient(90deg, #f8fafc 0%, #bae6fd 50%, #7dd3fc 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-size: 13px;
+    color: #e0f2fe;
+    font-size: clamp(12px, 3.3vw, 13.5px);
     font-weight: 800;
     letter-spacing: 0.6px;
     text-align: center;
-    position: relative;
-}
-
-.panel-baslik::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    background: #121c36;
-    border: 1px solid rgba(125, 211, 252, 0.35);
-    z-index: -1;
 }
 
 .il-satir {
@@ -54,6 +47,7 @@ html, body {
     gap: 6px;
     margin-top: 8px;
     position: relative;
+    min-width: 0;
 }
 
 .il-sec-buton {
@@ -67,6 +61,10 @@ html, body {
     border-radius: 8px;
     cursor: pointer;
     line-height: 1.2;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .il-sec-buton:active {
@@ -75,11 +73,12 @@ html, body {
 
 .yay-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
 }
 
 .yay-kart {
+    min-width: 0;
     background: #121c36;
     border: 1px solid rgba(223, 177, 91, 0.22);
     border-radius: 14px;
@@ -116,6 +115,9 @@ html, body {
     background: rgba(11, 19, 43, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.14);
     white-space: nowrap;
+    max-width: 96%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     z-index: 4;
 }
 
@@ -123,10 +125,12 @@ html, body {
     width: 100%;
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    gap: 4px;
+    font-size: clamp(10px, 2.8vw, 11px);
     font-weight: 700;
     color: #e2e8f0;
     padding: 2px 3px 0 3px;
+    font-variant-numeric: tabular-nums;
 }
 
 .durum-etiket {
@@ -135,6 +139,7 @@ html, body {
     font-weight: 700;
     padding: 1px 7px;
     border-radius: 999px;
+    white-space: nowrap;
 }
 
 .durum-acik {
@@ -149,12 +154,15 @@ html, body {
 
 .kalan-metin {
     margin-top: 3px;
-    font-size: 9.5px;
+    font-size: clamp(8.8px, 2.5vw, 9.5px);
     font-weight: 700;
     color: #fde68a;
     font-variant-numeric: tabular-nums;
     text-align: center;
     white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .kalan-batis {
@@ -169,6 +177,7 @@ html, body {
     margin: 7px auto 0 auto;
     width: 100%;
     max-width: 97%;
+    min-width: 0;
     background: #121c36;
     border: 1px solid rgba(125, 211, 252, 0.35);
     border-radius: 14px;
@@ -180,6 +189,7 @@ html, body {
 
 .sirius-ust {
     width: 100%;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -187,7 +197,7 @@ html, body {
 }
 
 .sirius-isim {
-    font-size: 9.5px;
+    font-size: clamp(8.5px, 2.45vw, 9.5px);
     font-weight: 700;
     padding: 1px 7px;
     border-radius: 8px;
@@ -195,6 +205,9 @@ html, body {
     border: 1px solid rgba(125, 211, 252, 0.32);
     color: #7dd3fc;
     white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .sirius-yay-kutusu {
@@ -217,11 +230,12 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    font-size: 10.5px;
+    gap: 4px;
+    font-size: clamp(9.5px, 2.7vw, 10.5px);
     font-weight: 700;
     color: #e2e8f0;
     padding: 2px 2px 0 2px;
+    font-variant-numeric: tabular-nums;
 }
 
 .telefon-saat-kutu {
@@ -256,17 +270,18 @@ html, body {
     align-items: center;
     justify-content: space-between;
     gap: 6px;
+    min-width: 0;
 }
 
 .zk-yon-btn {
-    width: 36px;
+    width: 34px;
     height: 30px;
     flex-shrink: 0;
     border-radius: 9px;
     background: rgba(223, 177, 91, 0.12);
     border: 1px solid rgba(223, 177, 91, 0.4);
     color: #f4d28a;
-    font-size: 12.5px;
+    font-size: 12px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -289,7 +304,7 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
     cursor: pointer;
     padding: 2px 4px;
     border-radius: 8px;
@@ -300,7 +315,7 @@ html, body {
 }
 
 .zk-tarih-metin {
-    font-size: 11.5px;
+    font-size: clamp(10px, 2.85vw, 11.5px);
     font-weight: 700;
     color: #e2e8f0;
     white-space: nowrap;
@@ -317,7 +332,7 @@ html, body {
 }
 
 .zk-hiz-rozet {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 800;
     padding: 2px 5px;
     border-radius: 999px;
@@ -330,7 +345,7 @@ html, body {
 .zk-canli-btn {
     flex-shrink: 0;
     height: 30px;
-    padding: 0 9px;
+    padding: 0 8px;
     border-radius: 9px;
     background: rgba(34, 197, 94, 0.16);
     border: 1px solid rgba(34, 197, 94, 0.45);
@@ -349,6 +364,29 @@ html, body {
     background: rgba(34, 197, 94, 0.28);
     border-color: #4ade80;
     color: #dcfce7;
+}
+
+@media (max-width: 360px) {
+    html, body {
+        padding: 6px;
+    }
+    .yay-grid {
+        gap: 6px;
+    }
+    .zaman-bar {
+        padding: 5px 6px;
+        gap: 4px;
+    }
+    .zk-yon-btn {
+        width: 30px;
+        height: 28px;
+        font-size: 11px;
+    }
+    .zk-canli-btn {
+        padding: 0 6px;
+        font-size: 10px;
+        height: 28px;
+    }
 }
 
 .tarih-modal-overlay {
@@ -645,7 +683,7 @@ const ILLER_KOORDINAT = {
 const TZ = 3;
 const KAYIT_ANAHTARI = "gezeryolu_gok_cisimleri_secili_il";
 
-const YUKARI_GULES_MERKEZ = { lat: 37.1888, lng: 44.4676, ele: 1580 };
+const YUKARI_GULES_MERKEZ = { lat: 37.1888, lng: 44.4676, ele: 1520 };
 const YUKARI_GULES_BATI_VARSAYILAN_DERECE = 3.0;
 
 // bati.gpx - 116 nokta (lat, lon, ele) [DOKUNULMADI]
@@ -778,7 +816,7 @@ try {
     if (kayitli && ILLER_KOORDINAT[kayitli]) seciliIl = kayitli;
 } catch (e) {}
 
-const HIZ_KADEMELERI = [10, 25, 100, 200];
+const HIZ_KADEMELERI = [10, 30, 65, 100, 120];
 const AYLAR_TR = [
     "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
     "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
@@ -787,10 +825,22 @@ const AYLAR_TR = [
 let simuleAktif = false;
 let simuleZamanMs = Date.now();
 let sonFrameMs = performance.now();
+let sonTamGuncellemeMs = 0;
 let yonKademe = 0;
 let kademeIndex = 0;
 
+const MAX_ONBELLEK = 2500;
 const GECIS_ONBELLEK = new Map();
+
+function onbellekYaz(anahtar, deger) {
+    if (GECIS_ONBELLEK.has(anahtar)) {
+        GECIS_ONBELLEK.delete(anahtar);
+    } else if (GECIS_ONBELLEK.size >= MAX_ONBELLEK) {
+        const ilkAnahtar = GECIS_ONBELLEK.keys().next().value;
+        if (ilkAnahtar !== undefined) GECIS_ONBELLEK.delete(ilkAnahtar);
+    }
+    GECIS_ONBELLEK.set(anahtar, deger);
+}
 
 function toRad(d) { return d * Math.PI / 180; }
 function toDeg(r) { return r * 180 / Math.PI; }
@@ -903,10 +953,10 @@ function yonTusunaBas(yon) {
     if (!simuleAktif) { simuleAktif = true; simuleZamanMs = Date.now(); yonKademe = yon; kademeIndex = 0; }
     else if (yonKademe === yon) kademeIndex = (kademeIndex < HIZ_KADEMELERI.length - 1) ? kademeIndex + 1 : 0;
     else { yonKademe = yon; kademeIndex = 0; }
-    guncelle(performance.now());
+    guncelle(performance.now(), true);
 }
 
-function canliyaDon() { simuleAktif = false; yonKademe = 0; kademeIndex = 0; sonFrameMs = performance.now(); guncelle(sonFrameMs); }
+function canliyaDon() { simuleAktif = false; yonKademe = 0; kademeIndex = 0; sonFrameMs = performance.now(); guncelle(sonFrameMs, true); }
 function tarihModalAc() {
     const overlay = document.getElementById("tarih-modal-overlay");
     const input = document.getElementById("tarih-modal-input");
@@ -1226,12 +1276,10 @@ function siriusYayNoktasi(t, ust) {
     };
 }
 
-function cisimDonguMotoru(tip, jdSimdi, simdiSaat, lat, lng) {
-    const latR = toRad(lat);
-    const yukariGulesAktif = (seciliIl === "Yukarı Güleç Köy");
-    const baseH0Deg = (tip === "gunes") ? -0.833 : -0.567;
-    const blokSaat = Math.floor(jdSimdi * 24 / 6) * 6;
-    const anahtar = `donguV6|${seciliIl}|${tip}|${blokSaat}`;
+function blokOlaylariniAl(tip, blokSaat, latR, lng, yukariGulesAktif, baseH0Deg) {
+    const anahtar = `donguV8|${seciliIl}|${tip}|${blokSaat}`;
+    let olaylar = GECIS_ONBELLEK.get(anahtar);
+    if (olaylar) return olaylar;
 
     function cisimFarkiJD(jd) {
         const lst = yerelYildizZamaniDeg(jd, lng);
@@ -1245,49 +1293,83 @@ function cisimDonguMotoru(tip, jdSimdi, simdiSaat, lat, lng) {
         return sinAlt - Math.sin(toRad(h0Deg));
     }
 
-    let olaylar = GECIS_ONBELLEK.get(anahtar);
-    if (!olaylar) {
-        const merkezJD = (blokSaat + 3) / 24;
-        const pencereGun = (tip === "jup") ? 2.25 : 1.5;
-        const basJD = merkezJD - pencereGun;
-        const bitJD = merkezJD + pencereGun;
-        const adimDk = (tip === "ay") ? 2 : (tip === "sirius" ? 3 : (tip === "jup" ? 4 : 5));
-        const adimJD = (adimDk / 60) / 24;
-        olaylar = [];
+    const merkezJD = (blokSaat + 3) / 24;
+    const pencereGun = (tip === "jup") ? 2.5 : 1.75;
+    const basJD = merkezJD - pencereGun;
+    const bitJD = merkezJD + pencereGun;
+    const adimDk = (tip === "ay") ? 1 : (tip === "sirius" ? 2 : (tip === "jup" ? 3 : 4));
+    const adimJD = (adimDk / 60) / 24;
+    olaylar = [];
 
-        let prevJD = basJD;
-        let prevVal = cisimFarkiJD(prevJD);
+    let prevJD = basJD;
+    let prevVal = cisimFarkiJD(prevJD);
 
-        for (let jd = prevJD + adimJD; jd <= bitJD; jd += adimJD) {
-            const curVal = cisimFarkiJD(jd);
-            if (prevVal <= 0 && curVal >= 0) {
-                let lo = prevJD, hi = jd, vLo = prevVal;
-                for (let k = 0; k < 16; k++) {
-                    const mid = (lo + hi) / 2;
-                    const vMid = cisimFarkiJD(mid);
-                    if (vLo <= 0 && vMid >= 0) hi = mid;
-                    else { lo = mid; vLo = vMid; }
-                }
-                olaylar.push({ jd: (lo + hi) / 2, tip: "dogus" });
-            } else if (prevVal >= 0 && curVal <= 0) {
-                let lo = prevJD, hi = jd, vLo = prevVal;
-                for (let k = 0; k < 16; k++) {
-                    const mid = (lo + hi) / 2;
-                    const vMid = cisimFarkiJD(mid);
-                    if (vLo >= 0 && vMid <= 0) hi = mid;
-                    else { lo = mid; vLo = vMid; }
-                }
-                olaylar.push({ jd: (lo + hi) / 2, tip: "batis" });
+    for (let jd = prevJD + adimJD; jd <= bitJD; jd += adimJD) {
+        const curVal = cisimFarkiJD(jd);
+        if (prevVal <= 0 && curVal >= 0) {
+            let lo = prevJD, hi = jd, vLo = prevVal;
+            for (let k = 0; k < 18; k++) {
+                const mid = (lo + hi) / 2;
+                const vMid = cisimFarkiJD(mid);
+                if (vLo <= 0 && vMid >= 0) hi = mid;
+                else { lo = mid; vLo = vMid; }
             }
-            prevJD = jd;
-            prevVal = curVal;
+            olaylar.push({ jd: (lo + hi) / 2, tip: "dogus" });
+        } else if (prevVal >= 0 && curVal <= 0) {
+            let lo = prevJD, hi = jd, vLo = prevVal;
+            for (let k = 0; k < 18; k++) {
+                const mid = (lo + hi) / 2;
+                const vMid = cisimFarkiJD(mid);
+                if (vLo >= 0 && vMid <= 0) hi = mid;
+                else { lo = mid; vLo = vMid; }
+            }
+            olaylar.push({ jd: (lo + hi) / 2, tip: "batis" });
         }
-        olaylar.sort((a, b) => a.jd - b.jd);
-        if (GECIS_ONBELLEK.size > 3000) GECIS_ONBELLEK.clear();
-        GECIS_ONBELLEK.set(anahtar, olaylar);
+        prevJD = jd;
+        prevVal = curVal;
+    }
+    olaylar.sort((a, b) => a.jd - b.jd);
+    onbellekYaz(anahtar, olaylar);
+    return olaylar;
+}
+
+function cisimDonguMotoru(tip, jdSimdi, simdiSaat, lat, lng) {
+    const latR = toRad(lat);
+    const yukariGulesAktif = (seciliIl === "Yukarı Güleç Köy");
+    const baseH0Deg = (tip === "gunes") ? -0.833 : -0.567;
+    const blokSaat = Math.floor(jdSimdi * 24 / 6) * 6;
+
+    // Mevcut ve komşu blokları birleştirerek sınır kaymalarını engelle
+    const rawOlaylar = [
+        ...blokOlaylariniAl(tip, blokSaat - 6, latR, lng, yukariGulesAktif, baseH0Deg),
+        ...blokOlaylariniAl(tip, blokSaat, latR, lng, yukariGulesAktif, baseH0Deg),
+        ...blokOlaylariniAl(tip, blokSaat + 6, latR, lng, yukariGulesAktif, baseH0Deg)
+    ].sort((a, b) => a.jd - b.jd);
+
+    const olaylar = [];
+    for (let i = 0; i < rawOlaylar.length; i++) {
+        const cur = rawOlaylar[i];
+        const prev = olaylar[olaylar.length - 1];
+        if (!prev || Math.abs(cur.jd - prev.jd) > (2 / 1440)) {
+            olaylar.push(cur);
+        }
     }
 
-    const ufukUstu = cisimFarkiJD(jdSimdi) >= 0;
+    // Tam saniyesinde geçiş: tolerans yok, doğrudan anlık yükseklik farkı
+    function anlikFark(jd) {
+        const lst = yerelYildizZamaniDeg(jd, lng);
+        const eq = cisimEkvator(jd, tip);
+        const haDeg = ((lst - eq.raDeg + 540) % 360) - 180;
+        const haR = toRad(haDeg);
+        const sinAlt = Math.sin(latR) * Math.sin(eq.dec) + Math.cos(latR) * Math.cos(eq.dec) * Math.cos(haR);
+        const az = azimutDeg(latR, eq.dec, haR);
+        const olayTipi = az < 180 ? "dogus" : "batis";
+        const h0Deg = yukariGulesAktif ? yukariGulesUfukYuksekligiDeg(az, olayTipi) : baseH0Deg;
+        return sinAlt - Math.sin(toRad(h0Deg));
+    }
+
+    const ufukUstu = anlikFark(jdSimdi) >= 0;
+
     let sonDogus = null, sonBatis = null, sonrakiDogus = null, sonrakiBatis = null;
 
     for (let i = 0; i < olaylar.length; i++) {
@@ -1304,6 +1386,9 @@ function cisimDonguMotoru(tip, jdSimdi, simdiSaat, lat, lng) {
 
     const jdToSaat = (o) => (o ? mod24(simdiSaat + (o.jd - jdSimdi) * 24) : null);
 
+    // Kullanıcının özel mantığı korunuyor:
+    // Ufuk üstündeyse (doğmuşsa): batış saatini (ve batışa kalanı) öne çıkar
+    // Ufuk altındaysa (batmışsa): doğuş saatini (ve doğuşa kalanı) öne çıkar
     let dogus = null, batis = null, oran = 0.5, kalanMetin = "Kalan: --:--";
     if (ufukUstu) {
         batis = jdToSaat(sonrakiBatis);
@@ -1312,7 +1397,8 @@ function cisimDonguMotoru(tip, jdSimdi, simdiSaat, lat, lng) {
             oran = Math.max(0, Math.min(1, (jdSimdi - sonDogus.jd) / (sonrakiBatis.jd - sonDogus.jd)));
         }
         if (sonrakiBatis) {
-            kalanMetin = `Batışa: ${kalanSureFormat(Math.max(0, (sonrakiBatis.jd - jdSimdi) * 24))}`;
+            const farkSaat = Math.max(0, (sonrakiBatis.jd - jdSimdi) * 24);
+            kalanMetin = farkSaat < (1 / 60) ? "Şimdi Batıyor" : `Batışa: ${kalanSureFormat(farkSaat)}`;
         }
     } else {
         dogus = jdToSaat(sonrakiDogus);
@@ -1321,7 +1407,8 @@ function cisimDonguMotoru(tip, jdSimdi, simdiSaat, lat, lng) {
             oran = Math.max(0, Math.min(1, (jdSimdi - sonBatis.jd) / (sonrakiDogus.jd - sonBatis.jd)));
         }
         if (sonrakiDogus) {
-            kalanMetin = `Doğuşa: ${kalanSureFormat(Math.max(0, (sonrakiDogus.jd - jdSimdi) * 24))}`;
+            const farkSaat = Math.max(0, (sonrakiDogus.jd - jdSimdi) * 24);
+            kalanMetin = farkSaat < (1 / 60) ? "Şimdi Doğuyor" : `Doğuşa: ${kalanSureFormat(farkSaat)}`;
         }
     }
 
@@ -1341,8 +1428,8 @@ function siriusGuncelle(hamSaat, lat, lng, jdSimdi) {
     const jdCisim = jdSimdi + ayarSaat / 24;
     const dongu = cisimDonguMotoru("sirius", jdCisim, simdiSaat, lat, lng);
 
-    const dogus = dongu.dogus !== null ? mod24(dongu.dogus + ayarSaat) : null;
-    const batis = dongu.batis !== null ? mod24(dongu.batis + ayarSaat) : null;
+    const dogus = dongu.dogus;
+    const batis = dongu.batis;
     const dogmusMu = dongu.ufukUstu;
 
     dogusEl.textContent = `↑ ${saatFormat(dogus)}`;
@@ -1357,8 +1444,19 @@ function siriusGuncelle(hamSaat, lat, lng, jdSimdi) {
     if (kalanEl) kalanEl.textContent = dongu.kalanMetin;
 }
 
-function guncelle(nowPerf = performance.now()) {
+function guncelle(nowPerf = performance.now(), zorla = false) {
     const simdi = aktifTarihAl(nowPerf);
+    const telSaatEl = document.getElementById("telefon-saati");
+    if (telSaatEl) telSaatEl.textContent = telefonSaatFormat(simdi);
+    zamanBarGuncelle(simdi);
+
+    // Canlı modda her 250ms'de bir (saniye geçişini kaçırmamak için) tam efemeris güncellemesi
+    const hizliSim = simuleAktif && yonKademe !== 0;
+    if (!zorla && !hizliSim && (nowPerf - sonTamGuncellemeMs) < 250) {
+        return;
+    }
+    sonTamGuncellemeMs = nowPerf;
+
     const y = simdi.getFullYear(), m = simdi.getMonth() + 1, g = simdi.getDate();
     const hamSaat = simdi.getHours() + simdi.getMinutes() / 60 + simdi.getSeconds() / 3600 + simdi.getMilliseconds() / 3600000;
     const { lat, lng } = aktifKoordinatAl();
@@ -1367,10 +1465,6 @@ function guncelle(nowPerf = performance.now()) {
     ayEvreYoluGuncelle(jdSimdi);
     venusEvreYoluGuncelle(jdSimdi);
     siriusGuncelle(hamSaat, lat, lng, jdSimdi);
-
-    const telSaatEl = document.getElementById("telefon-saati");
-    if (telSaatEl) telSaatEl.textContent = telefonSaatFormat(simdi);
-    zamanBarGuncelle(simdi);
 
     CISIMLER.forEach(c => {
         const ayarSaat = inceAyarDakikaAl(c.id) / 60;
@@ -1384,8 +1478,8 @@ function guncelle(nowPerf = performance.now()) {
         const durumEl = document.getElementById(`durum-${c.id}`);
         const kalanEl = document.getElementById(`kalan-${c.id}`);
 
-        const dogus = dongu.dogus !== null ? mod24(dongu.dogus + ayarSaat) : null;
-        const batis = dongu.batis !== null ? mod24(dongu.batis + ayarSaat) : null;
+        const dogus = dongu.dogus;
+        const batis = dongu.batis;
         const dogmusMu = dongu.ufukUstu;
 
         dogusEl.textContent = `↑ ${saatFormat(dogus)}`;
@@ -1417,7 +1511,7 @@ function ilListesiniOlustur(filtre = "") {
             GECIS_ONBELLEK.clear();
             try { localStorage.setItem(KAYIT_ANAHTARI, il); } catch (e) {}
             ilButonMetniniGuncelle();
-            guncelle(performance.now());
+            guncelle(performance.now(), true);
             ilSeciciKapat();
         });
         listeEl.appendChild(btn);
@@ -1446,12 +1540,12 @@ document.getElementById("tarih-modal-iptal").addEventListener("click", tarihModa
 document.getElementById("tarih-modal-overlay").addEventListener("click", (e) => { if (e.target.id === "tarih-modal-overlay") tarihModalKapat(); });
 document.getElementById("tarih-modal-onay").addEventListener("click", () => {
     const val = document.getElementById("tarih-modal-input")?.value;
-    if (val) {
+    if (val && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(val)) {
         const secilen = new Date(val);
         if (!isNaN(secilen.getTime())) {
             simuleAktif = true; yonKademe = 0; kademeIndex = 0;
             simuleZamanMs = secilen.getTime(); sonFrameMs = performance.now();
-            guncelle(sonFrameMs);
+            guncelle(sonFrameMs, true);
         }
     }
     tarihModalKapat();
@@ -1459,9 +1553,9 @@ document.getElementById("tarih-modal-onay").addEventListener("click", () => {
 
 ilButonMetniniGuncelle();
 kartlariOlustur();
-guncelle(performance.now());
+guncelle(performance.now(), true);
 
-function animasyonDongusu(nowPerf) { guncelle(nowPerf); requestAnimationFrame(animasyonDongusu); }
+function animasyonDongusu(nowPerf) { guncelle(nowPerf, false); requestAnimationFrame(animasyonDongusu); }
 requestAnimationFrame(animasyonDongusu);
 </script>
 </body>
