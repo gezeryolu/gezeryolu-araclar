@@ -389,136 +389,65 @@ body {
     }
 }
 
-/* Sadece PC / genis ekran: yatay tam genislik ve dikey tam dolum (kirpma olmadan) */
+/* Sadece PC / genis ekran: yatay tam genislik ve dikey kisaltma */
 @media (min-width: 769px) {
-    html {
-        height: 100%;
+    html, body {
+        padding: 8px 14px;
+        padding-bottom: 40px;
     }
     body {
         max-width: none;
         width: 100%;
-        min-height: 100vh;
-        height: auto;
-        padding: 12px 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        overflow-y: auto;
     }
     .panel-baslik {
-        margin: 0;
-        padding: 9px 14px;
-        font-size: 14.5px;
-        flex-shrink: 0;
+        margin: 0 0 6px 0;
+        padding: 5px 10px;
+        font-size: 13px;
     }
     .yay-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-        flex: 1 0 auto;
+        gap: 6px;
     }
     .yay-kart {
-        padding: 10px 12px;
-        border-radius: 14px;
-        justify-content: flex-start;
-        gap: 4px;
+        padding: 5px 6px 5px 6px;
+        border-radius: 11px;
     }
-    .yay-kutusu {
-        height: 92px;
-        flex: 0 0 auto;
-    }
+    .yay-kutusu,
     .yay-kutusu svg {
-        height: 92px;
-        max-height: 92px;
-    }
-    .yay-isim {
-        font-size: 11.5px;
-        padding: 2px 9px;
-    }
-    .saat-satir,
-    .durum-etiket,
-    .kalan-metin {
-        flex-shrink: 0;
-        overflow: visible;
+        height: 54px;
     }
     .saat-satir {
-        font-size: 12.5px;
-        padding-top: 2px;
+        font-size: 10.5px;
+        padding-top: 1px;
     }
-    .durum-etiket {
-        margin-top: 2px;
-        font-size: 11px;
-        padding: 2px 10px;
-    }
+    .durum-etiket,
     .kalan-metin {
         margin-top: 2px;
-        font-size: 11.5px;
+        font-size: 9px;
     }
     .sirius-kart {
-        margin: 0;
+        margin: 6px 0 0 0;
         max-width: 100%;
-        padding: 10px 16px;
-        border-radius: 14px;
-        flex: 1 0 auto;
-        justify-content: flex-start;
-        gap: 4px;
+        padding: 4px 10px 5px 10px;
+        border-radius: 11px;
     }
-    .sirius-ust,
-    .sirius-alt,
-    #kalan-sirius {
-        flex-shrink: 0;
-        overflow: visible;
-    }
-    .sirius-isim {
-        font-size: 11.5px;
-        padding: 2px 12px;
-    }
-    .sirius-yay-kutusu {
-        height: 68px;
-        flex: 0 0 auto;
-    }
+    .sirius-yay-kutusu,
     .sirius-yay-kutusu svg {
-        height: 68px;
-        max-height: 68px;
+        height: 40px;
     }
     .sirius-alt {
-        font-size: 12px;
-        padding-top: 2px;
+        font-size: 10px;
     }
     .il-satir,
     .telefon-saat-kutu,
     .zaman-bar {
-        margin-top: 0;
-        flex-shrink: 0;
-    }
-    .il-sec-buton {
-        font-size: 12.5px;
-        padding: 7px 14px;
-        border-radius: 10px;
+        margin-top: 6px;
     }
     .telefon-saat-kutu {
-        padding: 10px 14px;
-        font-size: 14px;
-        border-radius: 12px;
-    }
-    .telefon-saat-deger {
-        font-size: 16px;
+        padding: 4px 10px;
     }
     .zaman-bar {
-        padding: 8px 12px;
-        border-radius: 14px;
-    }
-    .zk-yon-btn {
-        width: 42px;
-        height: 36px;
-        font-size: 14px;
-    }
-    .zk-tarih-metin {
-        font-size: 13.5px;
-    }
-    .zk-canli-btn {
-        height: 36px;
-        padding: 0 14px;
-        font-size: 12px;
+        padding: 4px 8px;
     }
 }
 
